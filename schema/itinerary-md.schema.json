@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/itinerary-md/main/schema/itinerary-md.schema.json",
+  "title": "Trip itinerary",
+  "description": "One trip: days with timed items, a packing list, documents and emergency contacts. Times are wall-clock times in a named IANA time zone.",
+  "type": "object",
+  "required": ["trip", "days"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "trip": {
+      "type": "object",
+      "required": ["title", "start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 140 },
+        "travellers": { "type": "array", "maxItems": 12, "items": { "type": "string", "minLength": 1, "maxLength": 60 } },
+        "start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "First day, YYYY-MM-DD." },
+        "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Last day, YYYY-MM-DD." },
+        "tz": { "type": "string", "description": "Default IANA time zone for the whole trip, such as Europe/Lisbon." }
+      }
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 31,
+      "description": "One entry per date, in date order.",
+      "items": { "$ref": "#/$defs/day" }
+    },
+    "packing": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "oneOf": [
+          { "type": "string", "maxLength": 80 },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "group": { "type": "string", "maxLength": 60 },
+              "items": { "type": "array", "maxItems": 40, "items": { "type": "string", "maxLength": 80 } }
+            }
+          }
+        ]
+      }
+    },
+    "documents": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "oneOf": [
+          { "type": "string", "maxLength": 100 },
+          {
+            "type": "object",
+            "required": ["item"],
+            "additionalProperties": false,
+            "properties": {
+              "item": { "type": "string", "minLength": 1, "maxLength": 100 },
+              "note": { "type": "string", "maxLength": 160 },
+              "done": { "type": "boolean" }
+            }
+          }
+        ]
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "role": { "type": "string", "maxLength": 60 },
+          "phone": { "type": "string", "maxLength": 40 },
+          "email": { "type": "string", "maxLength": 120 },
+          "note": { "type": "string", "maxLength": 160 }
+        }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 1200 },
+    "theme": { "enum": ["luggage", "minimal", "field", "luxe", "roadtrip"], "default": "luggage" },
+    "paper": { "enum": ["a5", "a4", "letter"], "default": "a5", "description": "Booklet: a5 or a4. Summary: a4 or letter." },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag for the page labels. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    }
+  },
+  "$defs": {
+    "day": {
+      "type": "object",
+      "required": ["date"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "title": { "type": "string", "maxLength": 80 },
+        "place": { "type": "string", "maxLength": 120 },
+        "tz": { "type": "string", "description": "IANA time zone for this day, when it differs from the trip." },
+        "items": { "type": "array", "maxItems": 30, "items": { "$ref": "#/$defs/item" } }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["kind", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["flight", "train", "hotel", "activity", "meal", "transfer", "note"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "start": { "type": "string", "description": "HH:MM, or YYYY-MM-DDTHH:MM. Wall-clock time in tz." },
+        "end": { "type": "string", "description": "HH:MM, or YYYY-MM-DDTHH:MM. Wall-clock time in end_tz (default tz). A bare time means the next time it occurs after the start." },
+        "tz": { "type": "string", "description": "IANA time zone of the start, such as Asia/Tokyo." },
+        "end_tz": { "type": "string", "description": "IANA time zone of the end, when it differs (a flight)." },
+        "place": { "type": "string", "maxLength": 120 },
+        "to": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 200 },
+        "ref": { "type": "string", "maxLength": 40, "description": "Booking reference, exactly as the user gave it." },
+        "contact": { "type": "string", "maxLength": 120 },
+        "map": { "type": "string", "pattern": "^https?://", "maxLength": 500, "description": "A map link the user gave. Never made up." },
+        "price": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 400 }
+      }
+    }
+  }
+}

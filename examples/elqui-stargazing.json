@@ -1,0 +1,85 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/itinerary-md/main/schema/itinerary-md.schema.json",
+  "trip": {
+    "title": "Elqui Valley under the stars",
+    "subtitle": "Dry hills, big skies, one night bus",
+    "travellers": ["Marta Quiroga", "Dani Okafor", "Luz Ibarra"],
+    "start": "2026-04-03",
+    "end": "2026-04-07",
+    "tz": "America/Santiago"
+  },
+  "theme": "field",
+  "days": [
+    {
+      "date": "2026-04-03",
+      "title": "Santiago, last stretch",
+      "place": "Santiago",
+      "items": [
+        { "kind": "meal", "title": "Late breakfast at the market", "start": "09:30", "end": "10:30" },
+        { "kind": "activity", "title": "Hill walk above the city", "start": "11:30", "end": "14:00", "place": "Cerro San Cristobal", "note": "Take 2 litres of water each." },
+        { "kind": "hotel", "title": "Casa Alameda Hostel", "start": "15:00", "end": "2026-04-04T11:00", "address": "Calle Ejemplo 100, Santiago", "ref": "CAH-2043" },
+        { "kind": "meal", "title": "Dinner and gear check", "start": "20:00" }
+      ]
+    },
+    {
+      "date": "2026-04-04",
+      "title": "Night bus north",
+      "place": "Santiago to La Serena",
+      "items": [
+        { "kind": "note", "title": "Check out and leave bags at the desk", "start": "11:00" },
+        { "kind": "activity", "title": "Museum visit", "start": "12:30", "end": "15:00", "place": "Santiago" },
+        { "kind": "meal", "title": "Early dinner", "start": "18:30", "end": "19:45" },
+        { "kind": "transfer", "title": "Night bus to La Serena", "start": "22:30", "end": "05:30", "place": "Terminal Norte", "to": "La Serena", "ref": "BUS-77310", "note": "The clocks go back one hour at midnight tonight." }
+      ]
+    },
+    {
+      "date": "2026-04-05",
+      "title": "Into the valley",
+      "place": "La Serena · Vicuna",
+      "items": [
+        { "kind": "meal", "title": "Breakfast near the bus station", "start": "06:30", "end": "07:30" },
+        { "kind": "transfer", "title": "Shared taxi to Vicuna", "start": "08:30", "end": "09:30", "place": "La Serena", "to": "Vicuna", "price": "4,000 CLP each" },
+        { "kind": "hotel", "title": "Cabanas El Quebracho", "start": "11:00", "end": "2026-04-07T10:00", "address": "Camino Rural s/n, Vicuna", "ref": "CEQ-118", "contact": "+56 2 2555 0140" },
+        { "kind": "activity", "title": "Siesta, then easy river walk", "start": "15:00", "end": "17:30" },
+        { "kind": "activity", "title": "Stargazing with a local guide", "start": "21:30", "end": "23:30", "place": "Observatory hill", "ref": "STAR-6", "note": "Bring a warm jacket and a red torch." }
+      ]
+    },
+    {
+      "date": "2026-04-06",
+      "title": "The long ridge",
+      "place": "Cochiguaz valley",
+      "items": [
+        { "kind": "meal", "title": "Early breakfast, pack lunches", "start": "06:30", "end": "07:15" },
+        { "kind": "transfer", "title": "Pick-up to the trailhead", "start": "07:30", "end": "08:20", "contact": "Guide: +56 2 2555 0141" },
+        { "kind": "activity", "title": "Ridge hike, 14 km", "start": "08:30", "end": "15:30", "place": "Cochiguaz", "note": "Sun hat, sunscreen, 3 litres of water each." },
+        { "kind": "meal", "title": "Dinner at the cabins", "start": "20:00" }
+      ]
+    },
+    {
+      "date": "2026-04-07",
+      "title": "Back to the city",
+      "place": "Vicuna · La Serena · Santiago",
+      "items": [
+        { "kind": "note", "title": "Check out by 10:00", "start": "10:00" },
+        { "kind": "transfer", "title": "Shared taxi to La Serena", "start": "10:30", "end": "11:30", "place": "Vicuna", "to": "La Serena" },
+        { "kind": "transfer", "title": "Day bus to Santiago", "start": "13:00", "end": "19:30", "place": "La Serena", "to": "Terminal Norte, Santiago", "ref": "BUS-77455" }
+      ]
+    }
+  ],
+  "packing": [
+    { "group": "Walking", "items": ["Boots, worn in", "Sun hat", "Sunscreen", "Trekking poles", "Blister plasters"] },
+    { "group": "Night sky", "items": ["Warm jacket", "Red torch", "Thermos", "Sleeping bag liner"] },
+    "Reusable water bottles"
+  ],
+  "documents": [
+    { "item": "Passports", "done": true },
+    { "item": "Bus tickets (both ways)", "note": "BUS-77310 and BUS-77455" },
+    { "item": "Cabin booking", "note": "Ref. CEQ-118" }
+  ],
+  "contacts": [
+    { "name": "Cabanas El Quebracho", "role": "Reception", "phone": "+56 2 2555 0140" },
+    { "name": "Mountain guide", "phone": "+56 2 2555 0141" },
+    { "name": "Mountain rescue", "note": "Ask the cabins for the local number before you hike." }
+  ],
+  "notes": "Chile ends summer time at midnight on the night of 4 to 5 April. Clocks go back one hour."
+}

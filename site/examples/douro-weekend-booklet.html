@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fim de semana no Douro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+@page{size:148mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-thickness:.06em;text-underline-offset:.15em}
+.sheets{background:#d9d9d4;min-height:100vh;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:28px 16px}
+.page{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.4;overflow-wrap:anywhere;
+  font-size:calc(var(--k) * var(--scale, 1) * 10.4pt);padding:calc(var(--k)*12mm) calc(var(--k)*12mm) calc(var(--k)*8mm);
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.16)}
+.pg-head{flex:none}
+.pg-body{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+.pg-foot{flex:none;display:flex;justify-content:space-between;gap:1em;font-size:.72em;color:var(--mute);padding-top:.8em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview-pair{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c;text-align:center}
+.preview figcaption span{color:#5f6368;font-weight:400}
+
+.k-flight,.k-train,.k-transfer{--kc:var(--acc)}
+.k-hotel{--kc:var(--acc2)}
+.k-meal,.k-activity,.k-note{--kc:var(--mute)}
+.items{margin-top:.2em}
+.item{display:grid;grid-template-columns:5.7em minmax(0,1fr);column-gap:.9em;padding:.5em 0;break-inside:avoid}
+.when{font-family:var(--mf);line-height:1.25;font-size:.92em}
+.t-start{display:block;font-size:1.2em;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.t-none{display:block;color:var(--mute);font-size:1.1em}
+.t-end{display:block;color:var(--mute);font-variant-numeric:tabular-nums}
+.t-end i{font-style:normal;opacity:.7}
+.shift{font-size:.72em;font-weight:700;vertical-align:.45em;margin-inline-start:.15em;color:var(--acc)}
+.t-endday{display:block;font-size:.76em;color:var(--mute)}
+.zone{display:block;font-size:.76em;color:var(--mute)}
+.t-dur{display:block;font-size:.78em;color:var(--mute);margin-top:.2em}
+.what{min-width:0}
+.kind{font-size:.66em;text-transform:uppercase;letter-spacing:.13em;color:var(--kc);font-weight:700;line-height:1.3}
+.it{font-family:var(--hf);font-size:1.12em;line-height:1.22;font-weight:var(--hw,600)}
+.place,.addr{color:var(--mute);font-size:.9em}
+.meta{display:flex;flex-wrap:wrap;gap:.1em 1em;font-size:.84em;margin-top:.25em}
+.meta dt{display:inline;color:var(--mute)}
+.meta dd{display:inline;margin-inline-start:.3em;font-weight:600}
+.note{font-size:.88em;font-style:italic;margin-top:.25em}
+
+.dt{font-family:var(--hf);font-weight:var(--hw,700)}
+.dn b{font-weight:700}
+.cover-body{display:flex;flex-direction:column}
+.c-title{font-family:var(--hf);font-weight:var(--hw,700);line-height:1.02}
+.c-sub{margin-top:.6em}
+.c-trav{margin-top:.8em;font-size:.95em}
+.c-route{margin-top:1.2em}
+.c-stats{display:flex;gap:1.6em;margin-top:auto}
+.g-row{display:grid;grid-template-columns:2.4em 4.6em minmax(0,1fr);gap:.8em;padding:.42em 0;align-items:baseline}
+.g-n{font-family:var(--mf);color:var(--acc);font-weight:700}
+.g-d{font-family:var(--mf);font-size:.9em;color:var(--mute)}
+.g-t{font-weight:600}
+.g-p{display:block;font-weight:400;color:var(--mute);font-size:.92em}
+.sec{font-family:var(--hf);font-size:1.25em;font-weight:var(--hw,700);line-height:1.1;margin-bottom:.5em}
+.sec+.sec,.blk+.sec,.pk+.sec{margin-top:1.3em}
+.bk{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:.8em;padding:.3em 0;font-size:.92em}
+.bk b{font-family:var(--mf)}
+.grp{margin-bottom:.9em;break-inside:avoid}
+.grp h3{font-size:.7em;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin-bottom:.35em}
+.pk{display:flex;gap:.6em;align-items:baseline;padding:.12em 0}
+.box{flex:none;width:.8em;height:.8em;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(.08em)}
+.box.on{background:var(--ink)}
+.cols{columns:2;column-gap:1.6em}
+.ct{padding:.4em 0;break-inside:avoid}
+.ct b{display:block}
+.ct span{display:block;font-size:.9em;color:var(--mute)}
+.ct .ph{color:var(--ink);font-family:var(--mf);font-weight:600}
+.local{margin-top:1.2em;font-size:.84em;color:var(--mute)}
+.note-text{font-size:.95em}
+.ruled{position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm))}
+.sum-days{columns:3;column-gap:1.4em;column-fill:balance}
+.sum-day{break-inside:avoid;margin-bottom:.9em}
+.sum-day h3{font-family:var(--hf);font-size:1.02em;line-height:1.2;border-bottom:1px solid var(--line);padding-bottom:.2em;margin-bottom:.3em}
+.sum-day h3 small{display:block;font-family:var(--bf);font-weight:400;font-size:.82em;color:var(--mute)}
+.sum-row{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:.4em;padding:.12em 0;font-size:.92em;line-height:1.25}
+.sum-row time{font-family:var(--mf);font-weight:700;font-variant-numeric:tabular-nums}
+.sum-row em{font-style:normal;color:var(--mute)}
+.sum-foot{display:flex;flex-wrap:wrap;gap:.3em 1.6em;font-size:.86em;margin-top:.5em;padding-top:.5em;border-top:1px solid var(--line)}
+html[dir=rtl] .page,html[dir=rtl] body{--mf:var(--bf)}
+html[dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] .when .t-start,html[dir=rtl] .when .t-end,html[dir=rtl] .when .t-dur,html[dir=rtl] .when .zone{direction:ltr;text-align:right;unicode-bidi:isolate}
+@media print{
+  html,body{margin:0}
+  .sheets{display:block;padding:0;background:none;min-height:0}
+  .page{box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-luggage{--bg:#e8d7b2;--ink:#2a1b0f;--mute:#6b5638;--acc:#a5301c;--acc2:#1e3a5a;--line:#b9a37b;--hf:"Abril Fatface","Playfair Display",Georgia,serif;--bf:"Courier Prime","Courier New",ui-monospace,monospace;--mf:"Courier Prime","Courier New",ui-monospace,monospace;--hw:400;--r:3px}
+.theme-luggage.page{background-image:radial-gradient(rgba(110,75,30,.09) 1px,transparent 1.3px);background-size:5px 5px}
+.theme-luggage.page::after{content:"";position:absolute;inset:calc(var(--k,1)*4.5mm);border:1.5px dashed rgba(90,58,24,.5);pointer-events:none}
+.theme-luggage .pg-foot{border-top:1px solid var(--line);margin-top:.6em;letter-spacing:.08em;text-transform:uppercase}
+.theme-luggage .pg-body.cover-body{margin:calc(var(--k,1)*5mm) calc(var(--k,1)*3mm) 0;padding:calc(var(--k,1)*25mm) calc(var(--k,1)*8mm) calc(var(--k,1)*8mm);background:#f8efdb;clip-path:polygon(16% 0,84% 0,100% 6%,100% 100%,0 100%,0 6%);text-align:center;align-items:center}
+.theme-luggage .cover-body::before{content:"";position:absolute;top:2.6%;left:50%;width:1.7em;height:1.7em;margin-left:-.85em;border-radius:50%;background:#e8d7b2;box-shadow:inset 0 0 0 .24em #9a7842}
+.theme-luggage .c-kicker{order:2;margin-top:0;letter-spacing:.3em;text-transform:uppercase;font-weight:700;font-size:.82em;color:#1e3a5a}
+.theme-luggage .c-title{order:3;font-size:3.05em;line-height:.96;color:#a5301c;text-transform:uppercase;margin-top:.3em}
+.theme-luggage .c-sub{order:4;font-style:italic;font-size:1.02em;margin-top:.9em}
+.theme-luggage .c-trav{order:5;margin-top:1em;letter-spacing:.14em;text-transform:uppercase;font-size:.78em;border-top:1px dashed #2a1b0f;border-bottom:1px dashed #2a1b0f;padding:.6em 0;width:100%}
+.theme-luggage .c-route{order:6;margin-top:1.1em;font-size:.95em;line-height:1.7}
+.theme-luggage .c-route li{display:inline}
+.theme-luggage .c-route li+li::before{content:"  ✈  ";color:#a5301c}
+.theme-luggage .c-stats{order:7;justify-content:center;gap:1.1em;margin-top:auto;padding:1.4em 0 .8em}
+.theme-luggage .c-stats span{display:grid;place-items:center;width:6.6em;height:6.6em;border:2px solid #a5301c;border-radius:50%;color:#a5301c;text-transform:uppercase;font-size:.6em;letter-spacing:.06em;line-height:1.1;transform:rotate(-6deg)}
+.theme-luggage .c-stats span+span{transform:rotate(5deg);color:#1e3a5a;border-color:#1e3a5a}
+.theme-luggage .c-stats b{display:block;font-family:var(--hf);font-size:2.3em;font-weight:400;line-height:1}
+.theme-luggage .sec{font-size:1.5em;color:#a5301c;text-transform:uppercase}
+.theme-luggage .pg-head{padding:calc(var(--k,1)*2mm) calc(var(--k,1)*3mm) 0}
+.theme-luggage .pg-body{padding:0 calc(var(--k,1)*3mm)}
+.theme-luggage .dn{display:inline-block;border:2px solid #a5301c;color:#a5301c;padding:.1em .6em .15em;text-transform:uppercase;letter-spacing:.2em;font-weight:700;font-size:.9em;transform:rotate(-3deg);border-radius:3px;margin-bottom:.5em}
+.theme-luggage .dn b{font-family:var(--hf);font-size:1.5em;font-weight:400;letter-spacing:0;margin-inline-start:.2em}
+.theme-luggage .dt{font-family:var(--hf);font-weight:400;font-size:2em;line-height:1;text-transform:uppercase}
+.theme-luggage .dd{margin-top:.5em;font-weight:700;color:#1e3a5a}
+.theme-luggage .dz{font-weight:400;color:var(--mute)}
+.theme-luggage .dp{font-style:italic;color:var(--mute)}
+.theme-luggage .item{border-top:1px dashed var(--line);padding:.55em 0}
+.theme-luggage .items{border-bottom:1px dashed var(--line);margin-top:.9em}
+.theme-luggage .kind{display:inline-block;border:1px solid var(--kc);padding:0 .45em;border-radius:2px;margin-bottom:.2em}
+.theme-luggage .it{text-transform:uppercase;letter-spacing:.01em}
+.theme-luggage .t-start{color:#1e3a5a}
+.theme-luggage .g-row{border-bottom:1px dotted var(--line)}
+.theme-luggage .g-t{font-weight:700}
+.theme-luggage .box{border-radius:0;border-color:#2a1b0f}
+.theme-luggage .grp h3{border-bottom:1px solid #a5301c;padding-bottom:.2em}
+.theme-luggage .ct{border-bottom:1px dotted var(--line)}
+.theme-luggage .sum-day h3{font-family:var(--hf);font-weight:400;text-transform:uppercase;border-bottom:2px solid #a5301c}
+.theme-luggage .sum-foot b{color:#a5301c}
+.theme-luggage.phone{background-image:radial-gradient(rgba(110,75,30,.09) 1px,transparent 1.3px);background-size:5px 5px}
+.theme-luggage .ph-title{text-transform:uppercase;color:#a5301c;font-weight:400}
+.theme-luggage .status{background:#f8efdb;border:2px dashed #9a7842}
+.theme-luggage .tabs{background:#e8d7b2;border-bottom:2px dashed #9a7842}
+.theme-luggage .tab{background:#f8efdb;border-radius:3px}
+.theme-luggage .tab[aria-selected=true]{background:#a5301c;border-color:#a5301c;color:#f8efdb}
+.theme-luggage .item.is-now{background:rgba(165,48,28,.1)}
+
+</style>
+</head>
+<body>
+<div class="sheets">
+<section class="page cover theme-luggage" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body cover-body">
+<p class="c-kicker">15–17 de maio de 2026</p>
+<h1 class="c-title" dir="auto">Fim de semana no Douro</h1>
+<p class="c-sub" dir="auto">Vinhas, rio e três dias sem pressa</p>
+<p class="c-trav" dir="auto">Inês Valadares · Rui Carmona</p>
+<ul class="c-route"><li dir="auto">Lisboa · Porto · Peso da Régua</li><li dir="auto">Peso da Régua · Pinhão</li><li dir="auto">Peso da Régua · Porto · Lisboa</li></ul>
+<div class="c-stats"><span><b>2</b> noites</span><span><b>3</b> dias</span></div>
+</div>
+</section>
+<section class="page glance theme-luggage" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">A viagem num relance</h2></header>
+<div class="pg-body"><ol><li class="g-row"><span class="g-n">1</span><span class="g-d">sexta, 15/05</span><span class="g-t" dir="auto">De Lisboa para o Douro<span class="g-p">Lisboa · Porto · Peso da Régua</span></span></li><li class="g-row"><span class="g-n">2</span><span class="g-d">sábado, 16/05</span><span class="g-t" dir="auto">Rio e vinhas<span class="g-p">Peso da Régua · Pinhão</span></span></li><li class="g-row"><span class="g-n">3</span><span class="g-d">domingo, 17/05</span><span class="g-t" dir="auto">Regresso a Lisboa<span class="g-p">Peso da Régua · Porto · Lisboa</span></span></li></ol><h2 class="sec">Reservas</h2><div class="bk"><b>sexta, 15/05</b><span dir="auto">Comboio Lisboa para Porto</span><b dir="auto">TR48213</b></div><div class="bk"><b>sexta, 15/05</b><span dir="auto">Carro alugado até ao Douro</span><b dir="auto">CAR-90417</b></div><div class="bk"><b>sexta, 15/05</b><span dir="auto">Quinta do Vale Sereno</span><b dir="auto">QVS-7741</b></div><div class="bk"><b>sábado, 16/05</b><span dir="auto">Passeio de barco no Douro</span><b dir="auto">BARCO-2210</b></div><div class="bk"><b>domingo, 17/05</b><span dir="auto">Comboio Porto para Lisboa</span><b dir="auto">TR48290</b></div><p class="local">Todas as horas são locais.</p></div>
+<footer class="pg-foot"><span dir="auto">Fim de semana no Douro</span><span>2</span></footer>
+</section>
+<section class="page day theme-luggage" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Dia</span> <b>1</b></p>
+<h2 class="dt" dir="auto">De Lisboa para o Douro</h2>
+<p class="dd">sexta-feira, 15 de maio · <span class="dz">Lisbon GMT+1</span></p>
+<p class="dp" dir="auto">Lisboa · Porto · Peso da Régua</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-train" data-s="1778829000000" data-e="1778839920000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">08:10</span><span class="t-end"><i>→</i> 11:12</span><span class="t-dur">3 h 2 min</span></div>
+<div class="what"><p class="kind">Comboio</p><h3 class="it" dir="auto">Comboio Lisboa para Porto</h3><p class="place" dir="auto">Lisboa Santa Apolónia → Porto Campanhã</p><dl class="meta"><div><dt>Ref.</dt><dd dir="auto">TR48213</dd></div></dl><p class="note" dir="auto">Lugares 12 e 13, carruagem 4.</p></div>
+</li>
+<li class="item k-transfer" data-s="1778841900000" data-e="1778847300000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">11:45</span><span class="t-end"><i>→</i> 13:15</span><span class="t-dur">1 h 30 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Carro alugado até ao Douro</h3><p class="place" dir="auto">Porto Campanhã → Peso da Régua</p><dl class="meta"><div><dt>Ref.</dt><dd dir="auto">CAR-90417</dd></div></dl></div>
+</li>
+<li class="item k-meal" data-s="1778848200000" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">13:30</span></div>
+<div class="what"><p class="kind">Refeição</p><h3 class="it" dir="auto">Almoço na esplanada</h3><p class="place" dir="auto">Peso da Régua</p><p class="note" dir="auto">Mesa reservada em nome de Valadares.</p></div>
+</li>
+<li class="item k-hotel" data-s="1778857200000" data-e="1779012000000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">16:00</span><span class="t-end"><i>→</i> 11:00<span class="shift">+2</span></span><span class="t-endday">domingo, 17/05</span><span class="t-dur">2 noites</span></div>
+<div class="what"><p class="kind">Alojamento</p><h3 class="it" dir="auto">Quinta do Vale Sereno</h3><p class="addr" dir="auto">Estrada do Vale, 5050-000 Peso da Régua</p><dl class="meta"><div><dt>Ref.</dt><dd dir="auto">QVS-7741</dd></div><div><dt>Contacto</dt><dd dir="auto">+351 210 000 000</dd></div></dl></div>
+</li>
+<li class="item k-activity" data-s="1778868000000" data-e="1778873400000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">19:00</span><span class="t-end"><i>→</i> 20:30</span><span class="t-dur">1 h 30 min</span></div>
+<div class="what"><p class="kind">Atividade</p><h3 class="it" dir="auto">Prova de vinhos ao pôr do sol</h3><p class="place" dir="auto">Terraço da quinta</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Fim de semana no Douro</span><span>3</span></footer>
+</section>
+<section class="page day theme-luggage" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Dia</span> <b>2</b></p>
+<h2 class="dt" dir="auto">Rio e vinhas</h2>
+<p class="dd">sábado, 16 de maio · <span class="dz">Lisbon GMT+1</span></p>
+<p class="dp" dir="auto">Peso da Régua · Pinhão</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-meal" data-s="1778916600000" data-e="1778919300000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">08:30</span><span class="t-end"><i>→</i> 09:15</span><span class="t-dur">45 min</span></div>
+<div class="what"><p class="kind">Refeição</p><h3 class="it" dir="auto">Pequeno-almoço na quinta</h3></div>
+</li>
+<li class="item k-activity" data-s="1778922000000" data-e="1778932800000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">10:00</span><span class="t-end"><i>→</i> 13:00</span><span class="t-dur">3 h</span></div>
+<div class="what"><p class="kind">Atividade</p><h3 class="it" dir="auto">Passeio de barco no Douro</h3><p class="place" dir="auto">Cais da Régua</p><dl class="meta"><div><dt>Ref.</dt><dd dir="auto">BARCO-2210</dd></div></dl><p class="note" dir="auto">Levar casaco leve e chapéu.</p></div>
+</li>
+<li class="item k-meal" data-s="1778934600000" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">13:30</span></div>
+<div class="what"><p class="kind">Refeição</p><h3 class="it" dir="auto">Almoço no Pinhão</h3><p class="place" dir="auto">Pinhão</p></div>
+</li>
+<li class="item k-activity" data-s="1778943600000" data-e="1778950800000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">16:00</span><span class="t-end"><i>→</i> 18:00</span><span class="t-dur">2 h</span></div>
+<div class="what"><p class="kind">Atividade</p><h3 class="it" dir="auto">Caminhada entre as vinhas</h3><p class="place" dir="auto">Miradouro da quinta</p></div>
+</li>
+<li class="item k-meal" data-s="1778959800000" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">20:30</span></div>
+<div class="what"><p class="kind">Refeição</p><h3 class="it" dir="auto">Jantar na quinta</h3><p class="note" dir="auto">Menu de degustação reservado para duas pessoas.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Fim de semana no Douro</span><span>4</span></footer>
+</section>
+<section class="page day theme-luggage" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Dia</span> <b>3</b></p>
+<h2 class="dt" dir="auto">Regresso a Lisboa</h2>
+<p class="dd">domingo, 17 de maio · <span class="dz">Lisbon GMT+1</span></p>
+<p class="dp" dir="auto">Peso da Régua · Porto · Lisboa</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-meal" data-s="1779004800000" data-e="1779008400000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">09:00</span><span class="t-end"><i>→</i> 10:00</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">Refeição</p><h3 class="it" dir="auto">Pequeno-almoço</h3></div>
+</li>
+<li class="item k-transfer" data-s="1779016500000" data-e="1779022800000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">12:15</span><span class="t-end"><i>→</i> 14:00</span><span class="t-dur">1 h 45 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Carro até Porto</h3><p class="place" dir="auto">Peso da Régua → Porto Campanhã</p><p class="note" dir="auto">Devolver o carro antes das 14:30.</p></div>
+</li>
+<li class="item k-train" data-s="1779029100000" data-e="1779040320000" data-etz="Europe/Lisbon" data-tz="Europe/Lisbon">
+<div class="when"><span class="t-start">15:45</span><span class="t-end"><i>→</i> 18:52</span><span class="t-dur">3 h 7 min</span></div>
+<div class="what"><p class="kind">Comboio</p><h3 class="it" dir="auto">Comboio Porto para Lisboa</h3><p class="place" dir="auto">Porto Campanhã → Lisboa Santa Apolónia</p><dl class="meta"><div><dt>Ref.</dt><dd dir="auto">TR48290</dd></div></dl></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Fim de semana no Douro</span><span>5</span></footer>
+</section>
+<section class="page pack theme-luggage" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Lista de bagagem</h2></header>
+<div class="pg-body"><div class="cols"><div class="grp"><h3 dir="auto">Roupa</h3><div class="pk"><span class="box"></span><span dir="auto">Casaco leve</span></div><div class="pk"><span class="box"></span><span dir="auto">Chapéu de sol</span></div><div class="pk"><span class="box"></span><span dir="auto">Sapatilhas de caminhada</span></div><div class="pk"><span class="box"></span><span dir="auto">Fato de banho</span></div></div><div class="grp"><h3 dir="auto">Outros</h3><div class="pk"><span class="box"></span><span dir="auto">Carregador do telemóvel</span></div><div class="pk"><span class="box"></span><span dir="auto">Protetor solar</span></div><div class="pk"><span class="box"></span><span dir="auto">Garrafa de água</span></div></div></div></div>
+<footer class="pg-foot"><span dir="auto">Fim de semana no Douro</span><span>6</span></footer>
+</section>
+<section class="page docs theme-luggage" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body"><h2 class="sec">Contactos de emergência</h2><div class="cols blk"><div class="ct"><b dir="auto">Quinta do Vale Sereno</b><span dir="auto">Receção</span><span class="ph">+351 210 000 000</span></div><div class="ct"><b dir="auto">Emergência europeia</b><span class="ph">112</span></div></div><h2 class="sec">Documentos</h2><div class="pk"><span class="box on"></span><span dir="auto">Cartões de cidadão</span></div><div class="pk"><span class="box"></span><span dir="auto">Carta de condução (para o carro alugado)</span></div><div class="pk"><span class="box"></span><span dir="auto">Reserva do hotel (impressa ou no telemóvel) <span class="dnote" dir="auto">· Ref. QVS-7741</span></span></div><h2 class="sec">Notas</h2><p class="note-text" dir="auto">Todas as horas são as de Lisboa.</p></div>
+<footer class="pg-foot"><span dir="auto">Fim de semana no Douro</span><span>7</span></footer>
+</section>
+<section class="page blank theme-luggage" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Notas</h2></header>
+<div class="pg-body"><div class="ruled"></div></div>
+<footer class="pg-foot"><span dir="auto">Fim de semana no Douro</span><span>8</span></footer>
+</section>
+</div>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.page').forEach(function(c){var b=c.querySelector('.pg-body');if(!b)return;var mx=parseFloat(c.getAttribute('data-max')||'1');var s=mx;c.style.setProperty('--scale',String(s));function over(){return b.scrollHeight>b.clientHeight+3||b.scrollWidth>b.clientWidth+3}while(over()&&s>0.4){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

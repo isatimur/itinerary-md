@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four days, two cities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+@page{size:148mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-thickness:.06em;text-underline-offset:.15em}
+.sheets{background:#d9d9d4;min-height:100vh;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:28px 16px}
+.page{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.4;overflow-wrap:anywhere;
+  font-size:calc(var(--k) * var(--scale, 1) * 10.4pt);padding:calc(var(--k)*12mm) calc(var(--k)*12mm) calc(var(--k)*8mm);
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.16)}
+.pg-head{flex:none}
+.pg-body{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+.pg-foot{flex:none;display:flex;justify-content:space-between;gap:1em;font-size:.72em;color:var(--mute);padding-top:.8em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview-pair{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c;text-align:center}
+.preview figcaption span{color:#5f6368;font-weight:400}
+
+.k-flight,.k-train,.k-transfer{--kc:var(--acc)}
+.k-hotel{--kc:var(--acc2)}
+.k-meal,.k-activity,.k-note{--kc:var(--mute)}
+.items{margin-top:.2em}
+.item{display:grid;grid-template-columns:5.7em minmax(0,1fr);column-gap:.9em;padding:.5em 0;break-inside:avoid}
+.when{font-family:var(--mf);line-height:1.25;font-size:.92em}
+.t-start{display:block;font-size:1.2em;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.t-none{display:block;color:var(--mute);font-size:1.1em}
+.t-end{display:block;color:var(--mute);font-variant-numeric:tabular-nums}
+.t-end i{font-style:normal;opacity:.7}
+.shift{font-size:.72em;font-weight:700;vertical-align:.45em;margin-inline-start:.15em;color:var(--acc)}
+.t-endday{display:block;font-size:.76em;color:var(--mute)}
+.zone{display:block;font-size:.76em;color:var(--mute)}
+.t-dur{display:block;font-size:.78em;color:var(--mute);margin-top:.2em}
+.what{min-width:0}
+.kind{font-size:.66em;text-transform:uppercase;letter-spacing:.13em;color:var(--kc);font-weight:700;line-height:1.3}
+.it{font-family:var(--hf);font-size:1.12em;line-height:1.22;font-weight:var(--hw,600)}
+.place,.addr{color:var(--mute);font-size:.9em}
+.meta{display:flex;flex-wrap:wrap;gap:.1em 1em;font-size:.84em;margin-top:.25em}
+.meta dt{display:inline;color:var(--mute)}
+.meta dd{display:inline;margin-inline-start:.3em;font-weight:600}
+.note{font-size:.88em;font-style:italic;margin-top:.25em}
+
+.dt{font-family:var(--hf);font-weight:var(--hw,700)}
+.dn b{font-weight:700}
+.cover-body{display:flex;flex-direction:column}
+.c-title{font-family:var(--hf);font-weight:var(--hw,700);line-height:1.02}
+.c-sub{margin-top:.6em}
+.c-trav{margin-top:.8em;font-size:.95em}
+.c-route{margin-top:1.2em}
+.c-stats{display:flex;gap:1.6em;margin-top:auto}
+.g-row{display:grid;grid-template-columns:2.4em 4.6em minmax(0,1fr);gap:.8em;padding:.42em 0;align-items:baseline}
+.g-n{font-family:var(--mf);color:var(--acc);font-weight:700}
+.g-d{font-family:var(--mf);font-size:.9em;color:var(--mute)}
+.g-t{font-weight:600}
+.g-p{display:block;font-weight:400;color:var(--mute);font-size:.92em}
+.sec{font-family:var(--hf);font-size:1.25em;font-weight:var(--hw,700);line-height:1.1;margin-bottom:.5em}
+.sec+.sec,.blk+.sec,.pk+.sec{margin-top:1.3em}
+.bk{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:.8em;padding:.3em 0;font-size:.92em}
+.bk b{font-family:var(--mf)}
+.grp{margin-bottom:.9em;break-inside:avoid}
+.grp h3{font-size:.7em;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin-bottom:.35em}
+.pk{display:flex;gap:.6em;align-items:baseline;padding:.12em 0}
+.box{flex:none;width:.8em;height:.8em;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(.08em)}
+.box.on{background:var(--ink)}
+.cols{columns:2;column-gap:1.6em}
+.ct{padding:.4em 0;break-inside:avoid}
+.ct b{display:block}
+.ct span{display:block;font-size:.9em;color:var(--mute)}
+.ct .ph{color:var(--ink);font-family:var(--mf);font-weight:600}
+.local{margin-top:1.2em;font-size:.84em;color:var(--mute)}
+.note-text{font-size:.95em}
+.ruled{position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm))}
+.sum-days{columns:3;column-gap:1.4em;column-fill:balance}
+.sum-day{break-inside:avoid;margin-bottom:.9em}
+.sum-day h3{font-family:var(--hf);font-size:1.02em;line-height:1.2;border-bottom:1px solid var(--line);padding-bottom:.2em;margin-bottom:.3em}
+.sum-day h3 small{display:block;font-family:var(--bf);font-weight:400;font-size:.82em;color:var(--mute)}
+.sum-row{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:.4em;padding:.12em 0;font-size:.92em;line-height:1.25}
+.sum-row time{font-family:var(--mf);font-weight:700;font-variant-numeric:tabular-nums}
+.sum-row em{font-style:normal;color:var(--mute)}
+.sum-foot{display:flex;flex-wrap:wrap;gap:.3em 1.6em;font-size:.86em;margin-top:.5em;padding-top:.5em;border-top:1px solid var(--line)}
+html[dir=rtl] .page,html[dir=rtl] body{--mf:var(--bf)}
+html[dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] .when .t-start,html[dir=rtl] .when .t-end,html[dir=rtl] .when .t-dur,html[dir=rtl] .when .zone{direction:ltr;text-align:right;unicode-bidi:isolate}
+@media print{
+  html,body{margin:0}
+  .sheets{display:block;padding:0;background:none;min-height:0}
+  .page{box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-luxe{--bg:#0e0e10;--ink:#efe8d8;--mute:#a69e8c;--acc:#c9a867;--acc2:#c9a867;--line:#38342b;--hf:"Cormorant Garamond","Playfair Display",Georgia,serif;--bf:"Jost","Avenir Next","Helvetica Neue",Arial,sans-serif;--mf:"Jost","Avenir Next","Helvetica Neue",Arial,sans-serif;--hw:500;--r:0}
+.theme-luxe.page::after{content:"";position:absolute;inset:calc(var(--k,1)*5mm);border:1px solid #c9a867;pointer-events:none;opacity:.8}
+.theme-luxe.page::before{content:"";position:absolute;inset:calc(var(--k,1)*6.3mm);border:1px solid rgba(201,168,103,.35);pointer-events:none}
+.theme-luxe.page{padding:calc(var(--k,1)*14mm) calc(var(--k,1)*14mm) calc(var(--k,1)*10mm)}
+.theme-luxe .pg-foot{letter-spacing:.3em;text-transform:uppercase;font-size:.6em;justify-content:center;gap:2em}
+.theme-luxe .cover-body{justify-content:center;align-items:center;text-align:center}
+.theme-luxe .c-kicker{order:1;letter-spacing:.42em;text-transform:uppercase;font-size:.72em;color:#c9a867;font-weight:400}
+.theme-luxe .c-kicker::after{content:"◆";display:block;margin:1.4em auto 1.6em;font-size:.7em}
+.theme-luxe .c-title{order:2;font-style:italic;font-weight:500;font-size:3.7em;line-height:.98;letter-spacing:-.01em}
+.theme-luxe .c-sub{order:3;letter-spacing:.28em;text-transform:uppercase;font-size:.7em;font-weight:300;margin-top:2em;color:#c9a867}
+.theme-luxe .c-trav{order:4;font-family:var(--hf);font-style:italic;font-size:1.25em;margin-top:2.2em}
+.theme-luxe .c-route{order:5;margin-top:1.8em;letter-spacing:.24em;text-transform:uppercase;font-size:.62em;color:var(--mute);line-height:2.1}
+.theme-luxe .c-stats{order:6;margin-top:2.6em;gap:2.4em;letter-spacing:.24em;text-transform:uppercase;font-size:.62em;color:var(--mute)}
+.theme-luxe .c-stats b{font-family:var(--hf);font-style:italic;font-weight:500;font-size:2.6em;display:block;letter-spacing:0;color:#c9a867;line-height:1}
+.theme-luxe .sec{font-style:italic;font-size:2em;font-weight:500;text-align:center;color:#efe8d8}
+.theme-luxe .sec::after{content:"";display:block;width:3em;height:1px;background:#c9a867;margin:.45em auto 0}
+.theme-luxe .pg-head{text-align:center;padding-bottom:1em}
+.theme-luxe .dn{letter-spacing:.42em;text-transform:uppercase;font-size:.66em;color:#c9a867}
+.theme-luxe .dn b{font-family:var(--hf);font-style:italic;font-weight:500;font-size:2.6em;letter-spacing:0;display:block;line-height:1}
+.theme-luxe .dt{font-style:italic;font-size:2.15em;font-weight:500;line-height:1;margin-top:.15em}
+.theme-luxe .dd{letter-spacing:.2em;text-transform:uppercase;font-size:.68em;margin-top:.9em;color:var(--mute)}
+.theme-luxe .dz{color:#c9a867}
+.theme-luxe .dp{font-family:var(--hf);font-style:italic;font-size:1.1em;margin-top:.2em;color:#c9a867}
+.theme-luxe .pg-body{padding:0 calc(var(--k,1)*2mm)}
+.theme-luxe .item{border-top:1px solid var(--line);padding:.7em 0;grid-template-columns:5.3em minmax(0,1fr)}
+.theme-luxe .items{border-bottom:1px solid var(--line);margin-top:0}
+.theme-luxe .t-start{font-family:var(--hf);font-style:italic;font-weight:500;font-size:1.6em;color:#c9a867;letter-spacing:0}
+.theme-luxe .kind{letter-spacing:.3em;font-weight:400;font-size:.58em}
+.theme-luxe .it{font-style:italic;font-size:1.32em;font-weight:500}
+.theme-luxe .place,.theme-luxe .addr{font-weight:300}
+.theme-luxe .meta{letter-spacing:.04em;font-size:.78em}
+.theme-luxe .meta dt{text-transform:uppercase;letter-spacing:.18em;font-size:.78em;color:#c9a867}
+.theme-luxe .note{font-family:var(--hf);font-size:1.05em}
+.theme-luxe .g-n{font-family:var(--hf);font-style:italic;font-size:1.3em}
+.theme-luxe .g-row{border-top:1px solid var(--line)}
+.theme-luxe .g-t{font-family:var(--hf);font-style:italic;font-size:1.25em;font-weight:500}
+.theme-luxe .g-p{font-family:var(--bf);font-style:normal;font-size:.68em;letter-spacing:.14em;text-transform:uppercase}
+.theme-luxe .box{border-color:#c9a867;border-radius:0}
+.theme-luxe .box.on{background:#c9a867}
+.theme-luxe .grp h3{letter-spacing:.34em;font-weight:400;font-size:.62em}
+.theme-luxe .ct b{font-family:var(--hf);font-style:italic;font-size:1.2em;font-weight:500}
+.theme-luxe .ct .ph{color:#c9a867}
+.theme-luxe .sum-day h3{font-style:italic;font-weight:500;border-bottom:1px solid #c9a867;font-size:1.15em}
+.theme-luxe .sum-row time{color:#c9a867;font-weight:500}
+.theme-luxe .sum-foot b{color:#c9a867;letter-spacing:.2em;text-transform:uppercase;font-size:.8em}
+.theme-luxe .ph-title{font-style:italic;font-weight:500;font-size:2.2rem}
+.theme-luxe .status{border-color:#c9a867;border-radius:0;background:#17171a}
+.theme-luxe .tab{border-radius:0;background:transparent;font-family:var(--bf)}
+.theme-luxe .tab b{font-family:var(--hf);font-style:italic;font-size:1.3rem}
+.theme-luxe .tab[aria-selected=true]{background:#c9a867;color:#0e0e10;border-color:#c9a867}
+.theme-luxe .item.is-now{background:rgba(201,168,103,.14)}
+
+</style>
+</head>
+<body>
+<div class="sheets">
+<section class="page cover theme-luxe" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body cover-body">
+<p class="c-kicker">March 27 – 30, 2026</p>
+<h1 class="c-title" dir="auto">Four days, two cities</h1>
+<p class="c-sub" dir="auto">An anniversary by night train</p>
+<p class="c-trav" dir="auto">Amélie Fontaine · Rafael Duarte</p>
+<ul class="c-route"><li dir="auto">Vienna</li><li dir="auto">Zurich</li><li dir="auto">Zurich · London</li></ul>
+<div class="c-stats"><span><b>3</b> nights</span><span><b>4</b> days</span></div>
+</div>
+</section>
+<section class="page glance theme-luxe" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Trip at a glance</h2></header>
+<div class="pg-body"><ol><li class="g-row"><span class="g-n">1</span><span class="g-d">Fri, Mar 27</span><span class="g-t" dir="auto">Arrival in Vienna<span class="g-p">Vienna</span></span></li><li class="g-row"><span class="g-n">2</span><span class="g-d">Sat, Mar 28</span><span class="g-t" dir="auto">A night at the opera<span class="g-p">Vienna</span></span></li><li class="g-row"><span class="g-n">3</span><span class="g-d">Sun, Mar 29</span><span class="g-t" dir="auto">Morning on the lake<span class="g-p">Zurich</span></span></li><li class="g-row"><span class="g-n">4</span><span class="g-d">Mon, Mar 30</span><span class="g-t" dir="auto">Home<span class="g-p">Zurich · London</span></span></li></ol><h2 class="sec">Bookings</h2><div class="bk"><b>Fri, Mar 27</b><span dir="auto">Private car from the airport</span><b dir="auto">PC-4412</b></div><div class="bk"><b>Fri, Mar 27</b><span dir="auto">Palais Sonnenhof</span><b dir="auto">PSH-90021</b></div><div class="bk"><b>Fri, Mar 27</b><span dir="auto">Dinner at the corner table</span><b dir="auto">TBL-8</b></div><div class="bk"><b>Sat, Mar 28</b><span dir="auto">Private museum hour</span><b dir="auto">MUS-77</b></div><div class="bk"><b>Sat, Mar 28</b><span dir="auto">Opera, box seats</span><b dir="auto">OPR-B12</b></div><div class="bk"><b>Sat, Mar 28</b><span dir="auto">Night train to Zurich</span><b dir="auto">NJ-465</b></div><div class="bk"><b>Sun, Mar 29</b><span dir="auto">Lakeside Residence</span><b dir="auto">LKS-3380</b></div><div class="bk"><b>Sun, Mar 29</b><span dir="auto">Spa afternoon</span><b dir="auto">SPA-2</b></div><div class="bk"><b>Mon, Mar 30</b><span dir="auto">Flight 87 to London</span><b dir="auto">L9X2MB</b></div><p class="local">All times are local to each place.</p></div>
+<footer class="pg-foot"><span dir="auto">Four days, two cities</span><span>2</span></footer>
+</section>
+<section class="page day theme-luxe" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>1</b></p>
+<h2 class="dt" dir="auto">Arrival in Vienna</h2>
+<p class="dd">Friday, March 27 · <span class="dz">Vienna GMT+1</span></p>
+<p class="dp" dir="auto">Vienna</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-transfer" data-s="1774617600000" data-e="1774620000000" data-etz="Europe/Vienna" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">14:20</span><span class="t-end"><i>→</i> 15:00</span><span class="t-dur">40 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Private car from the airport</h3><p class="place" dir="auto">Vienna Airport → Palais Sonnenhof</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">PC-4412</dd></div></dl></div>
+</li>
+<li class="item k-hotel" data-s="1774620000000" data-e="1774695600000" data-etz="Europe/Vienna" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">15:00</span><span class="t-end"><i>→</i> 12:00<span class="shift">+1</span></span><span class="t-endday">Sat, Mar 28</span><span class="t-dur">1 night</span></div>
+<div class="what"><p class="kind">Stay</p><h3 class="it" dir="auto">Palais Sonnenhof</h3><p class="addr" dir="auto">Ringstrasse 1, 1010 Vienna</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">PSH-90021</dd></div><div><dt>Contact</dt><dd dir="auto">+43 1 555 0100</dd></div></dl><p class="note" dir="auto">A room with a view of the park is confirmed.</p></div>
+</li>
+<li class="item k-activity" data-s="1774625400000" data-e="1774629000000" data-etz="Europe/Vienna" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">16:30</span><span class="t-end"><i>→</i> 17:30</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Afternoon tea in the palm room</h3></div>
+</li>
+<li class="item k-meal" data-s="1774638000000" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">20:00</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Dinner at the corner table</h3><dl class="meta"><div><dt>Ref</dt><dd dir="auto">TBL-8</dd></div></dl><p class="note" dir="auto">Tasting menu, wines paired.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Four days, two cities</span><span>3</span></footer>
+</section>
+<section class="page day theme-luxe" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>2</b></p>
+<h2 class="dt" dir="auto">A night at the opera</h2>
+<p class="dd">Saturday, March 28 · <span class="dz">Vienna GMT+1</span></p>
+<p class="dp" dir="auto">Vienna</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-activity" data-s="1774688400000" data-e="1774693800000" data-etz="Europe/Vienna" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">10:00</span><span class="t-end"><i>→</i> 11:30</span><span class="t-dur">1 h 30 min</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Private museum hour</h3><dl class="meta"><div><dt>Ref</dt><dd dir="auto">MUS-77</dd></div></dl></div>
+</li>
+<li class="item k-meal" data-s="1774699200000" data-e="1774704600000" data-etz="Europe/Vienna" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">13:00</span><span class="t-end"><i>→</i> 14:30</span><span class="t-dur">1 h 30 min</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Lunch on the terrace</h3></div>
+</li>
+<li class="item k-activity" data-s="1774720800000" data-e="1774732500000" data-etz="Europe/Vienna" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">19:00</span><span class="t-end"><i>→</i> 22:15</span><span class="t-dur">3 h 15 min</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Opera, box seats</h3><dl class="meta"><div><dt>Ref</dt><dd dir="auto">OPR-B12</dd></div></dl><p class="note" dir="auto">Black tie. Cloakroom on the left.</p></div>
+</li>
+<li class="item k-train" data-s="1774735800000" data-e="1774770000000" data-etz="Europe/Zurich" data-tz="Europe/Vienna">
+<div class="when"><span class="t-start">23:10</span><span class="t-end"><i>→</i> 09:40<span class="shift">+1</span></span><span class="t-endday">Sun, Mar 29</span><span class="zone">Zurich GMT+2</span><span class="t-dur">9 h 30 min</span></div>
+<div class="what"><p class="kind">Train</p><h3 class="it" dir="auto">Night train to Zurich</h3><p class="place" dir="auto">Wien Hauptbahnhof → Zurich</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">NJ-465</dd></div></dl><p class="note" dir="auto">Sleeper cabin 7. The clocks go forward at 02:00, so the night is one hour shorter.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Four days, two cities</span><span>4</span></footer>
+</section>
+<section class="page day theme-luxe" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>3</b></p>
+<h2 class="dt" dir="auto">Morning on the lake</h2>
+<p class="dd">Sunday, March 29 · <span class="dz">Zurich GMT+2</span></p>
+<p class="dp" dir="auto">Zurich</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-transfer" data-s="1774771200000" data-e="1774772700000" data-etz="Europe/Zurich" data-tz="Europe/Zurich">
+<div class="when"><span class="t-start">10:00</span><span class="t-end"><i>→</i> 10:25</span><span class="t-dur">25 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Car to the hotel</h3><p class="place" dir="auto">Zurich Hauptbahnhof → Lakeside Residence</p></div>
+</li>
+<li class="item k-hotel" data-s="1774773000000" data-e="1774861200000" data-etz="Europe/Zurich" data-tz="Europe/Zurich">
+<div class="when"><span class="t-start">10:30</span><span class="t-end"><i>→</i> 11:00<span class="shift">+1</span></span><span class="t-endday">Mon, Mar 30</span><span class="t-dur">1 night</span></div>
+<div class="what"><p class="kind">Stay</p><h3 class="it" dir="auto">Lakeside Residence</h3><p class="addr" dir="auto">Seestrasse 10, 8002 Zurich</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">LKS-3380</dd></div><div><dt>Contact</dt><dd dir="auto">+41 44 555 0100</dd></div></dl><p class="note" dir="auto">Early check-in is confirmed.</p></div>
+</li>
+<li class="item k-meal" data-s="1774776600000" data-e="1774782000000" data-etz="Europe/Zurich" data-tz="Europe/Zurich">
+<div class="when"><span class="t-start">11:30</span><span class="t-end"><i>→</i> 13:00</span><span class="t-dur">1 h 30 min</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Brunch by the water</h3></div>
+</li>
+<li class="item k-activity" data-s="1774789200000" data-e="1774800000000" data-etz="Europe/Zurich" data-tz="Europe/Zurich">
+<div class="when"><span class="t-start">15:00</span><span class="t-end"><i>→</i> 18:00</span><span class="t-dur">3 h</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Spa afternoon</h3><dl class="meta"><div><dt>Ref</dt><dd dir="auto">SPA-2</dd></div></dl></div>
+</li>
+<li class="item k-meal" data-s="1774807200000" data-tz="Europe/Zurich">
+<div class="when"><span class="t-start">20:00</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Dinner, last night</h3></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Four days, two cities</span><span>5</span></footer>
+</section>
+<section class="page day theme-luxe" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>4</b></p>
+<h2 class="dt" dir="auto">Home</h2>
+<p class="dd">Monday, March 30 · <span class="dz">Zurich GMT+2</span></p>
+<p class="dp" dir="auto">Zurich · London</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-transfer" data-s="1774857000000" data-e="1774859400000" data-etz="Europe/Zurich" data-tz="Europe/Zurich">
+<div class="when"><span class="t-start">09:50</span><span class="t-end"><i>→</i> 10:30</span><span class="t-dur">40 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Car to the airport</h3><p class="place" dir="auto">Lakeside Residence → Zurich Airport</p></div>
+</li>
+<li class="item k-flight" data-s="1774866000000" data-e="1774871700000" data-etz="Europe/London" data-tz="Europe/Zurich">
+<div class="when"><span class="t-start">12:20</span><span class="t-end"><i>→</i> 12:55</span><span class="zone">London GMT+1</span><span class="t-dur">1 h 35 min</span></div>
+<div class="what"><p class="kind">Flight</p><h3 class="it" dir="auto">Flight 87 to London</h3><p class="place" dir="auto">Zurich → London</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">L9X2MB</dd></div></dl><p class="note" dir="auto">London is one hour behind Zurich.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Four days, two cities</span><span>6</span></footer>
+</section>
+<section class="page pack theme-luxe" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Packing list</h2></header>
+<div class="pg-body"><div class="cols"><div class="grp"><h3 dir="auto">Evening</h3><div class="pk"><span class="box"></span><span dir="auto">Black tie and gown</span></div><div class="pk"><span class="box"></span><span dir="auto">Dress shoes</span></div><div class="pk"><span class="box"></span><span dir="auto">Cufflinks</span></div></div><div class="grp"><h3 dir="auto">Day</h3><div class="pk"><span class="box"></span><span dir="auto">Light coat</span></div><div class="pk"><span class="box"></span><span dir="auto">Swimwear for the spa</span></div></div></div></div>
+<footer class="pg-foot"><span dir="auto">Four days, two cities</span><span>7</span></footer>
+</section>
+<section class="page docs theme-luxe" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body"><h2 class="sec">Emergency contacts</h2><div class="cols blk"><div class="ct"><b dir="auto">Palais Sonnenhof</b><span dir="auto">Concierge</span><span class="ph">+43 1 555 0100</span></div><div class="ct"><b dir="auto">Lakeside Residence</b><span dir="auto">Concierge</span><span class="ph">+41 44 555 0100</span></div><div class="ct"><b dir="auto">Emergency in Europe</b><span class="ph">112</span></div></div><h2 class="sec">Documents</h2><div class="pk"><span class="box on"></span><span dir="auto">Passports</span></div><div class="pk"><span class="box"></span><span dir="auto">Opera tickets <span class="dnote" dir="auto">· Box B12</span></span></div><div class="pk"><span class="box"></span><span dir="auto">Night train reservation <span class="dnote" dir="auto">· NJ-465, cabin 7</span></span></div></div>
+<footer class="pg-foot"><span dir="auto">Four days, two cities</span><span>8</span></footer>
+</section>
+</div>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.page').forEach(function(c){var b=c.querySelector('.pg-body');if(!b)return;var mx=parseFloat(c.getAttribute('data-max')||'1');var s=mx;c.style.setProperty('--scale',String(s));function over(){return b.scrollHeight>b.clientHeight+3||b.scrollWidth>b.clientWidth+3}while(over()&&s>0.4){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

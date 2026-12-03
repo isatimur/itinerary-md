@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/itinerary-md/main/schema/itinerary-md.schema.json",
+  "trip": {
+    "title": "Tokyo in blossom",
+    "subtitle": "Five days of cherry trees, trains and noodles",
+    "travellers": ["Priya Raman", "Tom Ellery"],
+    "start": "2026-03-26",
+    "end": "2026-03-30",
+    "tz": "Asia/Tokyo"
+  },
+  "theme": "minimal",
+  "days": [
+    {
+      "date": "2026-03-26",
+      "title": "Fly to Tokyo",
+      "place": "London",
+      "tz": "Europe/London",
+      "items": [
+        { "kind": "transfer", "title": "Train to the airport", "start": "07:40", "end": "08:35", "place": "Home", "to": "Terminal 3" },
+        { "kind": "flight", "title": "Flight 214 to Tokyo", "start": "10:55", "end": "2026-03-27T08:40", "end_tz": "Asia/Tokyo", "place": "London", "to": "Tokyo Haneda", "ref": "K7P4QD", "note": "Window seats 31A and 31B." }
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "title": "Arrive and unwind",
+      "place": "Tokyo",
+      "items": [
+        { "kind": "transfer", "title": "Train to the hotel", "start": "09:50", "end": "10:45", "place": "Haneda", "to": "Ueno" },
+        { "kind": "hotel", "title": "Hotel Kasumi Garden", "start": "15:00", "end": "2026-03-30T11:00", "address": "1-2-3 Example-cho, Taito-ku, Tokyo", "ref": "HKG-55120", "contact": "+81 3 5550 0100", "note": "Bags can wait at the desk from 11:00." },
+        { "kind": "activity", "title": "Walk in Ueno Park", "start": "16:30", "end": "18:30", "place": "Ueno Park", "note": "Cherry trees are lit after dark." },
+        { "kind": "meal", "title": "Ramen near the hotel", "start": "19:30" }
+      ]
+    },
+    {
+      "date": "2026-03-28",
+      "title": "Markets and shrines",
+      "place": "Tokyo",
+      "items": [
+        { "kind": "meal", "title": "Breakfast at the outer market", "start": "08:00", "end": "09:30", "place": "Tsukiji" },
+        { "kind": "activity", "title": "Senso-ji temple", "start": "11:00", "end": "13:00", "place": "Asakusa" },
+        { "kind": "meal", "title": "Tempura lunch", "start": "13:15", "end": "14:30", "ref": "TEMP-18", "note": "Table for two, booked." },
+        { "kind": "activity", "title": "Sumida river walk", "start": "15:30", "end": "17:30" },
+        { "kind": "meal", "title": "Izakaya dinner", "start": "19:00" }
+      ]
+    },
+    {
+      "date": "2026-03-29",
+      "title": "Day trip to Kyoto",
+      "place": "Tokyo · Kyoto",
+      "items": [
+        { "kind": "train", "title": "Bullet train to Kyoto", "start": "07:33", "end": "09:55", "place": "Tokyo Station", "to": "Kyoto Station", "ref": "NZ-2331", "note": "Reserved cars 7 and 8, seats 12 C and D." },
+        { "kind": "activity", "title": "Philosopher's Path", "start": "10:40", "end": "12:30", "place": "Kyoto" },
+        { "kind": "meal", "title": "Soba lunch", "start": "12:45", "end": "13:45" },
+        { "kind": "activity", "title": "Fushimi Inari shrine", "start": "14:30", "end": "17:00", "place": "Kyoto" },
+        { "kind": "train", "title": "Bullet train to Tokyo", "start": "18:36", "end": "20:57", "place": "Kyoto Station", "to": "Tokyo Station", "ref": "NZ-2377" }
+      ]
+    },
+    {
+      "date": "2026-03-30",
+      "title": "Fly home",
+      "place": "Tokyo · London",
+      "items": [
+        { "kind": "note", "title": "Check out by 11:00", "note": "Leave the room key at the desk." },
+        { "kind": "transfer", "title": "Train to the airport", "start": "10:15", "end": "11:10", "place": "Ueno", "to": "Haneda" },
+        { "kind": "flight", "title": "Flight 215 to London", "start": "13:10", "end": "17:00", "end_tz": "Europe/London", "place": "Tokyo Haneda", "to": "London", "ref": "K7P4QD", "note": "The UK clocks went forward on 29 March." }
+      ]
+    }
+  ],
+  "packing": [
+    { "group": "Clothes", "items": ["Light rain jacket", "Walking shoes", "Layers for cool evenings"] },
+    { "group": "Tech", "items": ["Phone and charger", "Plug adapter (type A)", "Pocket wifi confirmation"] },
+    "Reusable bag",
+    "Small gifts for the host"
+  ],
+  "documents": [
+    { "item": "Passports", "note": "Valid for the whole stay", "done": true },
+    { "item": "Hotel booking, printed", "note": "Ref. HKG-55120" },
+    { "item": "Travel insurance policy" },
+    { "item": "Train reservations" }
+  ],
+  "contacts": [
+    { "name": "Hotel Kasumi Garden", "role": "Front desk", "phone": "+81 3 5550 0100" },
+    { "name": "Priya's sister", "role": "Home contact", "phone": "+44 7700 900123" },
+    { "name": "Emergency (police)", "phone": "110" },
+    { "name": "Emergency (ambulance)", "phone": "119" }
+  ],
+  "notes": "Cash is still useful at small shops and shrines.\nEvery time on these pages is local to the place."
+}

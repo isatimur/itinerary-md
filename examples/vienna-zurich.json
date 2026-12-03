@@ -1,0 +1,73 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/itinerary-md/main/schema/itinerary-md.schema.json",
+  "trip": {
+    "title": "Four days, two cities",
+    "subtitle": "An anniversary by night train",
+    "travellers": ["Amélie Fontaine", "Rafael Duarte"],
+    "start": "2026-03-27",
+    "end": "2026-03-30",
+    "tz": "Europe/Vienna"
+  },
+  "theme": "luxe",
+  "days": [
+    {
+      "date": "2026-03-27",
+      "title": "Arrival in Vienna",
+      "place": "Vienna",
+      "items": [
+        { "kind": "transfer", "title": "Private car from the airport", "start": "14:20", "end": "15:00", "place": "Vienna Airport", "to": "Palais Sonnenhof", "ref": "PC-4412" },
+        { "kind": "hotel", "title": "Palais Sonnenhof", "start": "15:00", "end": "2026-03-28T12:00", "address": "Ringstrasse 1, 1010 Vienna", "ref": "PSH-90021", "contact": "+43 1 555 0100", "note": "A room with a view of the park is confirmed." },
+        { "kind": "activity", "title": "Afternoon tea in the palm room", "start": "16:30", "end": "17:30" },
+        { "kind": "meal", "title": "Dinner at the corner table", "start": "20:00", "ref": "TBL-8", "note": "Tasting menu, wines paired." }
+      ]
+    },
+    {
+      "date": "2026-03-28",
+      "title": "A night at the opera",
+      "place": "Vienna",
+      "items": [
+        { "kind": "activity", "title": "Private museum hour", "start": "10:00", "end": "11:30", "ref": "MUS-77" },
+        { "kind": "meal", "title": "Lunch on the terrace", "start": "13:00", "end": "14:30" },
+        { "kind": "activity", "title": "Opera, box seats", "start": "19:00", "end": "22:15", "ref": "OPR-B12", "note": "Black tie. Cloakroom on the left." },
+        { "kind": "train", "title": "Night train to Zurich", "start": "23:10", "end": "09:40", "place": "Wien Hauptbahnhof", "to": "Zurich", "end_tz": "Europe/Zurich", "ref": "NJ-465", "note": "Sleeper cabin 7. The clocks go forward at 02:00, so the night is one hour shorter." }
+      ]
+    },
+    {
+      "date": "2026-03-29",
+      "title": "Morning on the lake",
+      "place": "Zurich",
+      "tz": "Europe/Zurich",
+      "items": [
+        { "kind": "transfer", "title": "Car to the hotel", "start": "10:00", "end": "10:25", "place": "Zurich Hauptbahnhof", "to": "Lakeside Residence" },
+        { "kind": "hotel", "title": "Lakeside Residence", "start": "10:30", "end": "2026-03-30T11:00", "address": "Seestrasse 10, 8002 Zurich", "ref": "LKS-3380", "contact": "+41 44 555 0100", "note": "Early check-in is confirmed." },
+        { "kind": "meal", "title": "Brunch by the water", "start": "11:30", "end": "13:00" },
+        { "kind": "activity", "title": "Spa afternoon", "start": "15:00", "end": "18:00", "ref": "SPA-2" },
+        { "kind": "meal", "title": "Dinner, last night", "start": "20:00" }
+      ]
+    },
+    {
+      "date": "2026-03-30",
+      "title": "Home",
+      "place": "Zurich · London",
+      "tz": "Europe/Zurich",
+      "items": [
+        { "kind": "transfer", "title": "Car to the airport", "start": "09:50", "end": "10:30", "place": "Lakeside Residence", "to": "Zurich Airport" },
+        { "kind": "flight", "title": "Flight 87 to London", "start": "12:20", "end": "12:55", "end_tz": "Europe/London", "place": "Zurich", "to": "London", "ref": "L9X2MB", "note": "London is one hour behind Zurich." }
+      ]
+    }
+  ],
+  "packing": [
+    { "group": "Evening", "items": ["Black tie and gown", "Dress shoes", "Cufflinks"] },
+    { "group": "Day", "items": ["Light coat", "Swimwear for the spa"] }
+  ],
+  "documents": [
+    { "item": "Passports", "done": true },
+    { "item": "Opera tickets", "note": "Box B12" },
+    { "item": "Night train reservation", "note": "NJ-465, cabin 7" }
+  ],
+  "contacts": [
+    { "name": "Palais Sonnenhof", "role": "Concierge", "phone": "+43 1 555 0100" },
+    { "name": "Lakeside Residence", "role": "Concierge", "phone": "+41 44 555 0100" },
+    { "name": "Emergency in Europe", "phone": "112" }
+  ]
+}

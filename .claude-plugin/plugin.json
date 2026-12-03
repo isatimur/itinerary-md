@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "itinerary-md",
+  "displayName": "Itinerary",
+  "version": "0.1.0",
+  "description": "Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone. A printed booklet, a one-page summary, an offline phone page and a calendar file, in five themes. Install: /plugin marketplace add isatimur/itinerary-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/itinerary-md/",
+  "repository": "https://github.com/isatimur/itinerary-md",
+  "license": "MIT",
+  "keywords": ["print", "html", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

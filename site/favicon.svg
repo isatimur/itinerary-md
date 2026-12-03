@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>itinerary-md</title>
+  <rect x="14" y="6" width="36" height="52" rx="7" fill="#ffb400"/>
+  <circle cx="14" cy="22" r="6" fill="#0c1826"/>
+  <circle cx="14" cy="42" r="6" fill="#0c1826"/>
+  <path d="M26 20h16M26 29h16M26 38h9" stroke="#0c1826" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="40" cy="46" r="4" fill="#0c1826"/>
+</svg>

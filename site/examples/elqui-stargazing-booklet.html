@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elqui Valley under the stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<style>
+@page{size:148mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-thickness:.06em;text-underline-offset:.15em}
+.sheets{background:#d9d9d4;min-height:100vh;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:28px 16px}
+.page{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.4;overflow-wrap:anywhere;
+  font-size:calc(var(--k) * var(--scale, 1) * 10.4pt);padding:calc(var(--k)*12mm) calc(var(--k)*12mm) calc(var(--k)*8mm);
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.16)}
+.pg-head{flex:none}
+.pg-body{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+.pg-foot{flex:none;display:flex;justify-content:space-between;gap:1em;font-size:.72em;color:var(--mute);padding-top:.8em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview-pair{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c;text-align:center}
+.preview figcaption span{color:#5f6368;font-weight:400}
+
+.k-flight,.k-train,.k-transfer{--kc:var(--acc)}
+.k-hotel{--kc:var(--acc2)}
+.k-meal,.k-activity,.k-note{--kc:var(--mute)}
+.items{margin-top:.2em}
+.item{display:grid;grid-template-columns:5.7em minmax(0,1fr);column-gap:.9em;padding:.5em 0;break-inside:avoid}
+.when{font-family:var(--mf);line-height:1.25;font-size:.92em}
+.t-start{display:block;font-size:1.2em;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.t-none{display:block;color:var(--mute);font-size:1.1em}
+.t-end{display:block;color:var(--mute);font-variant-numeric:tabular-nums}
+.t-end i{font-style:normal;opacity:.7}
+.shift{font-size:.72em;font-weight:700;vertical-align:.45em;margin-inline-start:.15em;color:var(--acc)}
+.t-endday{display:block;font-size:.76em;color:var(--mute)}
+.zone{display:block;font-size:.76em;color:var(--mute)}
+.t-dur{display:block;font-size:.78em;color:var(--mute);margin-top:.2em}
+.what{min-width:0}
+.kind{font-size:.66em;text-transform:uppercase;letter-spacing:.13em;color:var(--kc);font-weight:700;line-height:1.3}
+.it{font-family:var(--hf);font-size:1.12em;line-height:1.22;font-weight:var(--hw,600)}
+.place,.addr{color:var(--mute);font-size:.9em}
+.meta{display:flex;flex-wrap:wrap;gap:.1em 1em;font-size:.84em;margin-top:.25em}
+.meta dt{display:inline;color:var(--mute)}
+.meta dd{display:inline;margin-inline-start:.3em;font-weight:600}
+.note{font-size:.88em;font-style:italic;margin-top:.25em}
+
+.dt{font-family:var(--hf);font-weight:var(--hw,700)}
+.dn b{font-weight:700}
+.cover-body{display:flex;flex-direction:column}
+.c-title{font-family:var(--hf);font-weight:var(--hw,700);line-height:1.02}
+.c-sub{margin-top:.6em}
+.c-trav{margin-top:.8em;font-size:.95em}
+.c-route{margin-top:1.2em}
+.c-stats{display:flex;gap:1.6em;margin-top:auto}
+.g-row{display:grid;grid-template-columns:2.4em 4.6em minmax(0,1fr);gap:.8em;padding:.42em 0;align-items:baseline}
+.g-n{font-family:var(--mf);color:var(--acc);font-weight:700}
+.g-d{font-family:var(--mf);font-size:.9em;color:var(--mute)}
+.g-t{font-weight:600}
+.g-p{display:block;font-weight:400;color:var(--mute);font-size:.92em}
+.sec{font-family:var(--hf);font-size:1.25em;font-weight:var(--hw,700);line-height:1.1;margin-bottom:.5em}
+.sec+.sec,.blk+.sec,.pk+.sec{margin-top:1.3em}
+.bk{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:.8em;padding:.3em 0;font-size:.92em}
+.bk b{font-family:var(--mf)}
+.grp{margin-bottom:.9em;break-inside:avoid}
+.grp h3{font-size:.7em;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin-bottom:.35em}
+.pk{display:flex;gap:.6em;align-items:baseline;padding:.12em 0}
+.box{flex:none;width:.8em;height:.8em;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(.08em)}
+.box.on{background:var(--ink)}
+.cols{columns:2;column-gap:1.6em}
+.ct{padding:.4em 0;break-inside:avoid}
+.ct b{display:block}
+.ct span{display:block;font-size:.9em;color:var(--mute)}
+.ct .ph{color:var(--ink);font-family:var(--mf);font-weight:600}
+.local{margin-top:1.2em;font-size:.84em;color:var(--mute)}
+.note-text{font-size:.95em}
+.ruled{position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm))}
+.sum-days{columns:3;column-gap:1.4em;column-fill:balance}
+.sum-day{break-inside:avoid;margin-bottom:.9em}
+.sum-day h3{font-family:var(--hf);font-size:1.02em;line-height:1.2;border-bottom:1px solid var(--line);padding-bottom:.2em;margin-bottom:.3em}
+.sum-day h3 small{display:block;font-family:var(--bf);font-weight:400;font-size:.82em;color:var(--mute)}
+.sum-row{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:.4em;padding:.12em 0;font-size:.92em;line-height:1.25}
+.sum-row time{font-family:var(--mf);font-weight:700;font-variant-numeric:tabular-nums}
+.sum-row em{font-style:normal;color:var(--mute)}
+.sum-foot{display:flex;flex-wrap:wrap;gap:.3em 1.6em;font-size:.86em;margin-top:.5em;padding-top:.5em;border-top:1px solid var(--line)}
+html[dir=rtl] .page,html[dir=rtl] body{--mf:var(--bf)}
+html[dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] .when .t-start,html[dir=rtl] .when .t-end,html[dir=rtl] .when .t-dur,html[dir=rtl] .when .zone{direction:ltr;text-align:right;unicode-bidi:isolate}
+@media print{
+  html,body{margin:0}
+  .sheets{display:block;padding:0;background:none;min-height:0}
+  .page{box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-field{--bg:#e7e9d6;--ink:#24301e;--mute:#566048;--acc:#b45f12;--acc2:#2e5a3a;--line:#b3b99a;--hf:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--bf:"Source Serif 4",Georgia,"Times New Roman",serif;--mf:"Barlow Condensed","Arial Narrow",sans-serif;--hw:700;--r:3px}
+.theme-field.page,.theme-field.phone{background-image:repeating-radial-gradient(circle at 92% 6%,transparent 0 .9em,rgba(46,90,58,.11) .9em calc(.9em + 1px)),repeating-radial-gradient(circle at 4% 96%,transparent 0 1.3em,rgba(180,95,18,.1) 1.3em calc(1.3em + 1px))}
+.theme-field .pg-foot{font-family:var(--mf);text-transform:uppercase;letter-spacing:.14em;border-top:2px solid #24301e;margin-top:.6em}
+.theme-field .cover-body{background:#2e5a3a;color:#f1f0e0;margin:calc(var(--k,1)*-12mm) calc(var(--k,1)*-12mm) calc(var(--k,1)*-8mm);padding:calc(var(--k,1)*16mm) calc(var(--k,1)*12mm) calc(var(--k,1)*14mm);background-image:repeating-radial-gradient(circle at 105% 18%,transparent 0 1.1em,rgba(255,255,255,.1) 1.1em calc(1.1em + 1px))}
+.theme-field .c-kicker{order:1;font-family:var(--mf);text-transform:uppercase;letter-spacing:.22em;font-weight:600;background:#b45f12;color:#fff;align-self:flex-start;padding:.25em .8em}
+.theme-field .c-title{order:2;font-size:4.2em;text-transform:uppercase;line-height:.88;margin-top:.7em;letter-spacing:.005em}
+.theme-field .c-sub{order:3;font-style:italic;font-size:1.15em;margin-top:.8em}
+.theme-field .c-trav{order:4;font-family:var(--mf);text-transform:uppercase;letter-spacing:.14em;font-size:.95em;margin-top:1.4em}
+.theme-field .c-route{order:5;margin-top:auto;padding-top:1.4em;font-family:var(--mf);text-transform:uppercase;letter-spacing:.1em;font-size:1em;border-top:2px solid rgba(255,255,255,.55)}
+.theme-field .c-route li{padding:.12em 0}
+.theme-field .c-route li::before{content:"▲ ";color:#f3b567;font-size:.8em}
+.theme-field .c-stats{order:6;margin-top:1.4em;font-family:var(--mf);text-transform:uppercase;letter-spacing:.12em}
+.theme-field .c-stats b{font-size:2.4em;display:block;line-height:1;color:#f3b567}
+.theme-field .sec{font-family:var(--hf);text-transform:uppercase;font-size:1.8em;letter-spacing:.02em;border-bottom:3px solid #24301e;padding-bottom:.1em}
+.theme-field .dn{display:inline-block;background:#b45f12;color:#fff;font-family:var(--mf);text-transform:uppercase;letter-spacing:.2em;font-weight:600;padding:.2em .8em .2em .7em;font-size:.95em;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)}
+.theme-field .dn b{font-size:1.15em;margin-inline-start:.3em}
+.theme-field .dt{font-family:var(--hf);text-transform:uppercase;font-size:2.7em;line-height:.92;margin-top:.3em;letter-spacing:.005em}
+.theme-field .dd{font-style:italic;margin-top:.45em;font-size:1.02em}
+.theme-field .dz{font-style:normal;font-family:var(--mf);text-transform:uppercase;letter-spacing:.1em;color:#2e5a3a;font-weight:600}
+.theme-field .dp{font-family:var(--mf);text-transform:uppercase;letter-spacing:.14em;color:#b45f12;font-weight:600}
+.theme-field .pg-head{border-bottom:3px solid #24301e;padding-bottom:.7em}
+.theme-field .items{margin-top:.3em}
+.theme-field .item{border-bottom:1px solid var(--line);padding:.55em 0 .55em .7em;border-inline-start:5px solid var(--kc);margin-top:.3em;background:rgba(255,255,255,.34)}
+.theme-field .when{font-family:var(--mf);padding-inline-start:.1em}
+.theme-field .t-start{font-size:1.45em;font-weight:700;letter-spacing:.01em}
+.theme-field .kind{font-family:var(--mf);font-size:.78em;letter-spacing:.2em}
+.theme-field .it{font-size:1.28em;text-transform:uppercase;letter-spacing:.015em;line-height:1.05}
+.theme-field .meta dd{font-family:var(--mf);font-size:1.1em;letter-spacing:.04em}
+.theme-field .g-row{border-bottom:1px solid var(--line)}
+.theme-field .g-t{font-family:var(--hf);text-transform:uppercase;font-size:1.2em;font-weight:600;letter-spacing:.02em}
+.theme-field .g-p{font-family:var(--bf);text-transform:none;font-style:italic;letter-spacing:0}
+.theme-field .box{border-color:#24301e;border-width:2px}
+.theme-field .grp h3{font-family:var(--hf);font-size:.95em;letter-spacing:.2em}
+.theme-field .sum-day h3{font-family:var(--hf);text-transform:uppercase;font-size:1.15em;border-bottom:2px solid #24301e}
+.theme-field .sum-foot b{color:#b45f12;font-family:var(--hf);text-transform:uppercase;letter-spacing:.1em}
+.theme-field .ph-title{text-transform:uppercase;font-size:2.4rem;line-height:.92}
+.theme-field .status{background:rgba(255,255,255,.55);border:2px solid #24301e;border-radius:2px}
+.theme-field .tab{border-radius:2px;border:2px solid #24301e;background:rgba(255,255,255,.4);font-family:var(--hf)}
+.theme-field .tab[aria-selected=true]{background:#2e5a3a;border-color:#2e5a3a}
+.theme-field .item.is-now{background:rgba(180,95,18,.16)}
+
+</style>
+</head>
+<body>
+<div class="sheets">
+<section class="page cover theme-field" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body cover-body">
+<p class="c-kicker">April 3 – 7, 2026</p>
+<h1 class="c-title" dir="auto">Elqui Valley under the stars</h1>
+<p class="c-sub" dir="auto">Dry hills, big skies, one night bus</p>
+<p class="c-trav" dir="auto">Marta Quiroga · Dani Okafor · Luz Ibarra</p>
+<ul class="c-route"><li dir="auto">Santiago</li><li dir="auto">Santiago to La Serena</li><li dir="auto">La Serena · Vicuna</li><li dir="auto">Cochiguaz valley</li><li dir="auto">Vicuna · La Serena · Santiago</li></ul>
+<div class="c-stats"><span><b>4</b> nights</span><span><b>5</b> days</span></div>
+</div>
+</section>
+<section class="page glance theme-field" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Trip at a glance</h2></header>
+<div class="pg-body"><ol><li class="g-row"><span class="g-n">1</span><span class="g-d">Fri, Apr 3</span><span class="g-t" dir="auto">Santiago, last stretch<span class="g-p">Santiago</span></span></li><li class="g-row"><span class="g-n">2</span><span class="g-d">Sat, Apr 4</span><span class="g-t" dir="auto">Night bus north<span class="g-p">Santiago to La Serena</span></span></li><li class="g-row"><span class="g-n">3</span><span class="g-d">Sun, Apr 5</span><span class="g-t" dir="auto">Into the valley<span class="g-p">La Serena · Vicuna</span></span></li><li class="g-row"><span class="g-n">4</span><span class="g-d">Mon, Apr 6</span><span class="g-t" dir="auto">The long ridge<span class="g-p">Cochiguaz valley</span></span></li><li class="g-row"><span class="g-n">5</span><span class="g-d">Tue, Apr 7</span><span class="g-t" dir="auto">Back to the city<span class="g-p">Vicuna · La Serena · Santiago</span></span></li></ol><h2 class="sec">Bookings</h2><div class="bk"><b>Fri, Apr 3</b><span dir="auto">Casa Alameda Hostel</span><b dir="auto">CAH-2043</b></div><div class="bk"><b>Sat, Apr 4</b><span dir="auto">Night bus to La Serena</span><b dir="auto">BUS-77310</b></div><div class="bk"><b>Sun, Apr 5</b><span dir="auto">Cabanas El Quebracho</span><b dir="auto">CEQ-118</b></div><div class="bk"><b>Sun, Apr 5</b><span dir="auto">Stargazing with a local guide</span><b dir="auto">STAR-6</b></div><div class="bk"><b>Tue, Apr 7</b><span dir="auto">Day bus to Santiago</span><b dir="auto">BUS-77455</b></div><p class="local">All times are local to each place.</p></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>2</span></footer>
+</section>
+<section class="page day theme-field" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>1</b></p>
+<h2 class="dt" dir="auto">Santiago, last stretch</h2>
+<p class="dd">Friday, April 3 · <span class="dz">Santiago GMT-3</span></p>
+<p class="dp" dir="auto">Santiago</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-meal" data-s="1775219400000" data-e="1775223000000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">09:30</span><span class="t-end"><i>→</i> 10:30</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Late breakfast at the market</h3></div>
+</li>
+<li class="item k-activity" data-s="1775226600000" data-e="1775235600000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">11:30</span><span class="t-end"><i>→</i> 14:00</span><span class="t-dur">2 h 30 min</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Hill walk above the city</h3><p class="place" dir="auto">Cerro San Cristobal</p><p class="note" dir="auto">Take 2 litres of water each.</p></div>
+</li>
+<li class="item k-hotel" data-s="1775239200000" data-e="1775311200000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">15:00</span><span class="t-end"><i>→</i> 11:00<span class="shift">+1</span></span><span class="t-endday">Sat, Apr 4</span><span class="t-dur">1 night</span></div>
+<div class="what"><p class="kind">Stay</p><h3 class="it" dir="auto">Casa Alameda Hostel</h3><p class="addr" dir="auto">Calle Ejemplo 100, Santiago</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">CAH-2043</dd></div></dl></div>
+</li>
+<li class="item k-meal" data-s="1775257200000" data-tz="America/Santiago">
+<div class="when"><span class="t-start">20:00</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Dinner and gear check</h3></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>3</span></footer>
+</section>
+<section class="page day theme-field" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>2</b></p>
+<h2 class="dt" dir="auto">Night bus north</h2>
+<p class="dd">Saturday, April 4 · <span class="dz">Santiago GMT-3</span></p>
+<p class="dp" dir="auto">Santiago to La Serena</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-note" data-s="1775311200000" data-tz="America/Santiago">
+<div class="when"><span class="t-start">11:00</span></div>
+<div class="what"><p class="kind">Note</p><h3 class="it" dir="auto">Check out and leave bags at the desk</h3></div>
+</li>
+<li class="item k-activity" data-s="1775316600000" data-e="1775325600000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">12:30</span><span class="t-end"><i>→</i> 15:00</span><span class="t-dur">2 h 30 min</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Museum visit</h3><p class="place" dir="auto">Santiago</p></div>
+</li>
+<li class="item k-meal" data-s="1775338200000" data-e="1775342700000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">18:30</span><span class="t-end"><i>→</i> 19:45</span><span class="t-dur">1 h 15 min</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Early dinner</h3></div>
+</li>
+<li class="item k-transfer" data-s="1775352600000" data-e="1775381400000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">22:30</span><span class="t-end"><i>→</i> 05:30<span class="shift">+1</span></span><span class="t-endday">Sun, Apr 5</span><span class="t-dur">8 h</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Night bus to La Serena</h3><p class="place" dir="auto">Terminal Norte → La Serena</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">BUS-77310</dd></div></dl><p class="note" dir="auto">The clocks go back one hour at midnight tonight.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>4</span></footer>
+</section>
+<section class="page day theme-field" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>3</b></p>
+<h2 class="dt" dir="auto">Into the valley</h2>
+<p class="dd">Sunday, April 5 · <span class="dz">Santiago GMT-4</span></p>
+<p class="dp" dir="auto">La Serena · Vicuna</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-meal" data-s="1775385000000" data-e="1775388600000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">06:30</span><span class="t-end"><i>→</i> 07:30</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Breakfast near the bus station</h3></div>
+</li>
+<li class="item k-transfer" data-s="1775392200000" data-e="1775395800000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">08:30</span><span class="t-end"><i>→</i> 09:30</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Shared taxi to Vicuna</h3><p class="place" dir="auto">La Serena → Vicuna</p><dl class="meta"><div><dt>Price</dt><dd dir="auto">4,000 CLP each</dd></div></dl></div>
+</li>
+<li class="item k-hotel" data-s="1775401200000" data-e="1775570400000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">11:00</span><span class="t-end"><i>→</i> 10:00<span class="shift">+2</span></span><span class="t-endday">Tue, Apr 7</span><span class="t-dur">2 nights</span></div>
+<div class="what"><p class="kind">Stay</p><h3 class="it" dir="auto">Cabanas El Quebracho</h3><p class="addr" dir="auto">Camino Rural s/n, Vicuna</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">CEQ-118</dd></div><div><dt>Contact</dt><dd dir="auto">+56 2 2555 0140</dd></div></dl></div>
+</li>
+<li class="item k-activity" data-s="1775415600000" data-e="1775424600000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">15:00</span><span class="t-end"><i>→</i> 17:30</span><span class="t-dur">2 h 30 min</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Siesta, then easy river walk</h3></div>
+</li>
+<li class="item k-activity" data-s="1775439000000" data-e="1775446200000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">21:30</span><span class="t-end"><i>→</i> 23:30</span><span class="t-dur">2 h</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Stargazing with a local guide</h3><p class="place" dir="auto">Observatory hill</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">STAR-6</dd></div></dl><p class="note" dir="auto">Bring a warm jacket and a red torch.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>5</span></footer>
+</section>
+<section class="page day theme-field" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>4</b></p>
+<h2 class="dt" dir="auto">The long ridge</h2>
+<p class="dd">Monday, April 6 · <span class="dz">Santiago GMT-4</span></p>
+<p class="dp" dir="auto">Cochiguaz valley</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-meal" data-s="1775471400000" data-e="1775474100000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">06:30</span><span class="t-end"><i>→</i> 07:15</span><span class="t-dur">45 min</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Early breakfast, pack lunches</h3></div>
+</li>
+<li class="item k-transfer" data-s="1775475000000" data-e="1775478000000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">07:30</span><span class="t-end"><i>→</i> 08:20</span><span class="t-dur">50 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Pick-up to the trailhead</h3><dl class="meta"><div><dt>Contact</dt><dd dir="auto">Guide: +56 2 2555 0141</dd></div></dl></div>
+</li>
+<li class="item k-activity" data-s="1775478600000" data-e="1775503800000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">08:30</span><span class="t-end"><i>→</i> 15:30</span><span class="t-dur">7 h</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Ridge hike, 14 km</h3><p class="place" dir="auto">Cochiguaz</p><p class="note" dir="auto">Sun hat, sunscreen, 3 litres of water each.</p></div>
+</li>
+<li class="item k-meal" data-s="1775520000000" data-tz="America/Santiago">
+<div class="when"><span class="t-start">20:00</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Dinner at the cabins</h3></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>6</span></footer>
+</section>
+<section class="page day theme-field" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>5</b></p>
+<h2 class="dt" dir="auto">Back to the city</h2>
+<p class="dd">Tuesday, April 7 · <span class="dz">Santiago GMT-4</span></p>
+<p class="dp" dir="auto">Vicuna · La Serena · Santiago</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-note" data-s="1775570400000" data-tz="America/Santiago">
+<div class="when"><span class="t-start">10:00</span></div>
+<div class="what"><p class="kind">Note</p><h3 class="it" dir="auto">Check out by 10:00</h3></div>
+</li>
+<li class="item k-transfer" data-s="1775572200000" data-e="1775575800000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">10:30</span><span class="t-end"><i>→</i> 11:30</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Shared taxi to La Serena</h3><p class="place" dir="auto">Vicuna → La Serena</p></div>
+</li>
+<li class="item k-transfer" data-s="1775581200000" data-e="1775604600000" data-etz="America/Santiago" data-tz="America/Santiago">
+<div class="when"><span class="t-start">13:00</span><span class="t-end"><i>→</i> 19:30</span><span class="t-dur">6 h 30 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Day bus to Santiago</h3><p class="place" dir="auto">La Serena → Terminal Norte, Santiago</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">BUS-77455</dd></div></dl></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>7</span></footer>
+</section>
+<section class="page pack theme-field" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Packing list</h2></header>
+<div class="pg-body"><div class="cols"><div class="grp"><div class="pk"><span class="box"></span><span dir="auto">Reusable water bottles</span></div></div><div class="grp"><h3 dir="auto">Walking</h3><div class="pk"><span class="box"></span><span dir="auto">Boots, worn in</span></div><div class="pk"><span class="box"></span><span dir="auto">Sun hat</span></div><div class="pk"><span class="box"></span><span dir="auto">Sunscreen</span></div><div class="pk"><span class="box"></span><span dir="auto">Trekking poles</span></div><div class="pk"><span class="box"></span><span dir="auto">Blister plasters</span></div></div><div class="grp"><h3 dir="auto">Night sky</h3><div class="pk"><span class="box"></span><span dir="auto">Warm jacket</span></div><div class="pk"><span class="box"></span><span dir="auto">Red torch</span></div><div class="pk"><span class="box"></span><span dir="auto">Thermos</span></div><div class="pk"><span class="box"></span><span dir="auto">Sleeping bag liner</span></div></div></div></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>8</span></footer>
+</section>
+<section class="page docs theme-field" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body"><h2 class="sec">Emergency contacts</h2><div class="cols blk"><div class="ct"><b dir="auto">Cabanas El Quebracho</b><span dir="auto">Reception</span><span class="ph">+56 2 2555 0140</span></div><div class="ct"><b dir="auto">Mountain guide</b><span class="ph">+56 2 2555 0141</span></div><div class="ct"><b dir="auto">Mountain rescue</b><span dir="auto">Ask the cabins for the local number before you hike.</span></div></div><h2 class="sec">Documents</h2><div class="pk"><span class="box on"></span><span dir="auto">Passports</span></div><div class="pk"><span class="box"></span><span dir="auto">Bus tickets (both ways) <span class="dnote" dir="auto">· BUS-77310 and BUS-77455</span></span></div><div class="pk"><span class="box"></span><span dir="auto">Cabin booking <span class="dnote" dir="auto">· Ref. CEQ-118</span></span></div><h2 class="sec">Notes</h2><p class="note-text" dir="auto">Chile ends summer time at midnight on the night of 4 to 5 April. Clocks go back one hour.</p></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>9</span></footer>
+</section>
+<section class="page blank theme-field" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Notes</h2></header>
+<div class="pg-body"><div class="ruled"></div></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>10</span></footer>
+</section>
+<section class="page blank theme-field" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Notes</h2></header>
+<div class="pg-body"><div class="ruled"></div></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>11</span></footer>
+</section>
+<section class="page blank theme-field" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Notes</h2></header>
+<div class="pg-body"><div class="ruled"></div></div>
+<footer class="pg-foot"><span dir="auto">Elqui Valley under the stars</span><span>12</span></footer>
+</section>
+</div>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.page').forEach(function(c){var b=c.querySelector('.pg-body');if(!b)return;var mx=parseFloat(c.getAttribute('data-max')||'1');var s=mx;c.style.setProperty('--scale',String(s));function over(){return b.scrollHeight>b.clientHeight+3||b.scrollWidth>b.clientWidth+3}while(over()&&s>0.4){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

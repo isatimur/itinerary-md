@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Itinerary",
+      "description": "Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone.",
+      "skills": ["itinerary-md"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/itinerary-md/main/schema/itinerary-md.schema.json",
+  "trip": {
+    "title": "West to Big Sky",
+    "subtitle": "The Whitfields drive from Oregon to Montana",
+    "travellers": ["Jonas", "Elena", "Noor", "Theo"],
+    "start": "2026-07-11",
+    "end": "2026-07-15",
+    "tz": "America/Los_Angeles"
+  },
+  "theme": "roadtrip",
+  "days": [
+    {
+      "date": "2026-07-11",
+      "title": "Portland to Boise",
+      "place": "Oregon · Idaho",
+      "items": [
+        { "kind": "note", "title": "Load the car, check the snack box", "start": "07:45" },
+        { "kind": "transfer", "title": "Drive to Boise", "start": "08:30", "end": "16:00", "end_tz": "America/Boise", "place": "Portland", "to": "Boise", "note": "Idaho is one hour ahead. Stop for lunch near Baker City." },
+        { "kind": "hotel", "title": "Riverside Inn", "start": "16:30", "end": "2026-07-13T10:00", "address": "100 Example Way, Boise", "ref": "RSI-30417", "tz": "America/Boise", "note": "Pool open until 21:00." },
+        { "kind": "meal", "title": "Pizza night", "start": "18:30", "tz": "America/Boise" }
+      ]
+    },
+    {
+      "date": "2026-07-12",
+      "title": "A day in Boise",
+      "place": "Boise",
+      "tz": "America/Boise",
+      "items": [
+        { "kind": "meal", "title": "Pancake breakfast", "start": "08:30", "end": "09:30" },
+        { "kind": "activity", "title": "River float", "start": "10:30", "end": "13:00", "place": "Boise River", "note": "Life jackets for Noor and Theo." },
+        { "kind": "meal", "title": "Picnic lunch", "start": "13:15", "end": "14:15" },
+        { "kind": "activity", "title": "Zoo", "start": "15:00", "end": "17:30", "place": "Boise Zoo" },
+        { "kind": "meal", "title": "Burgers", "start": "18:30" }
+      ]
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Boise to Bozeman",
+      "place": "Idaho · Montana",
+      "tz": "America/Boise",
+      "items": [
+        { "kind": "transfer", "title": "Long drive east", "start": "09:00", "end": "17:15", "place": "Boise", "to": "Bozeman", "end_tz": "America/Denver", "note": "Same clock time in Montana. Fuel up in Idaho Falls." },
+        { "kind": "hotel", "title": "Prairie View Motel", "start": "17:30", "end": "2026-07-15T10:00", "address": "200 Example Road, Bozeman", "ref": "PVM-8802", "tz": "America/Denver" },
+        { "kind": "meal", "title": "Dinner and ice cream", "start": "19:00", "tz": "America/Denver" }
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "title": "Dinosaurs and mountains",
+      "place": "Bozeman",
+      "tz": "America/Denver",
+      "items": [
+        { "kind": "activity", "title": "Museum of fossils", "start": "09:30", "end": "12:30", "place": "Bozeman", "ref": "MUS-4F" },
+        { "kind": "meal", "title": "Lunch at the park", "start": "12:45", "end": "13:45" },
+        { "kind": "activity", "title": "Short hike to the waterfall", "start": "15:00", "end": "17:30", "note": "Bear spray stays in the backpack." },
+        { "kind": "meal", "title": "Last big dinner", "start": "19:00" }
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "title": "Fly home",
+      "place": "Bozeman · Portland",
+      "tz": "America/Denver",
+      "items": [
+        { "kind": "note", "title": "Check out by 10:00", "start": "10:00" },
+        { "kind": "transfer", "title": "Return the rental car", "start": "14:30", "end": "15:15", "place": "Bozeman Airport" },
+        { "kind": "flight", "title": "Flight 612 to Portland", "start": "17:40", "end": "18:50", "end_tz": "America/Los_Angeles", "place": "Bozeman", "to": "Portland", "ref": "W3R8KP", "note": "Oregon is one hour behind Montana." }
+      ]
+    }
+  ],
+  "packing": [
+    { "group": "In the car", "items": ["Snack box", "Water bottles", "Tablets and chargers", "Travel games", "Paper maps"] },
+    { "group": "Kids", "items": ["Life jackets", "Swimsuits", "Hats", "Favourite stuffed animals"] },
+    { "group": "Just in case", "items": ["First-aid kit", "Rain jackets", "Spare car key"] }
+  ],
+  "documents": [
+    { "item": "Driver's licences", "done": true },
+    { "item": "Car insurance card" },
+    { "item": "Motel bookings", "note": "RSI-30417 and PVM-8802" },
+    { "item": "Boarding passes", "note": "W3R8KP" }
+  ],
+  "contacts": [
+    { "name": "Riverside Inn", "role": "Front desk, Boise", "phone": "+1 208 555 0114" },
+    { "name": "Prairie View Motel", "role": "Front desk, Bozeman", "phone": "+1 406 555 0172" },
+    { "name": "Grandma Ruth", "role": "Home contact", "phone": "+1 503 555 0188" },
+    { "name": "Emergency", "phone": "911" }
+  ],
+  "notes": "Mountain time is one hour ahead of Pacific time. The car clock stays on Oregon time, so check the phone."
+}

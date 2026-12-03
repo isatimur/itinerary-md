@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo in blossom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+@page{size:148mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-thickness:.06em;text-underline-offset:.15em}
+.sheets{background:#d9d9d4;min-height:100vh;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:28px 16px}
+.page{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.4;overflow-wrap:anywhere;
+  font-size:calc(var(--k) * var(--scale, 1) * 10.4pt);padding:calc(var(--k)*12mm) calc(var(--k)*12mm) calc(var(--k)*8mm);
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.16)}
+.pg-head{flex:none}
+.pg-body{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+.pg-foot{flex:none;display:flex;justify-content:space-between;gap:1em;font-size:.72em;color:var(--mute);padding-top:.8em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview-pair{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c;text-align:center}
+.preview figcaption span{color:#5f6368;font-weight:400}
+
+.k-flight,.k-train,.k-transfer{--kc:var(--acc)}
+.k-hotel{--kc:var(--acc2)}
+.k-meal,.k-activity,.k-note{--kc:var(--mute)}
+.items{margin-top:.2em}
+.item{display:grid;grid-template-columns:5.7em minmax(0,1fr);column-gap:.9em;padding:.5em 0;break-inside:avoid}
+.when{font-family:var(--mf);line-height:1.25;font-size:.92em}
+.t-start{display:block;font-size:1.2em;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.t-none{display:block;color:var(--mute);font-size:1.1em}
+.t-end{display:block;color:var(--mute);font-variant-numeric:tabular-nums}
+.t-end i{font-style:normal;opacity:.7}
+.shift{font-size:.72em;font-weight:700;vertical-align:.45em;margin-inline-start:.15em;color:var(--acc)}
+.t-endday{display:block;font-size:.76em;color:var(--mute)}
+.zone{display:block;font-size:.76em;color:var(--mute)}
+.t-dur{display:block;font-size:.78em;color:var(--mute);margin-top:.2em}
+.what{min-width:0}
+.kind{font-size:.66em;text-transform:uppercase;letter-spacing:.13em;color:var(--kc);font-weight:700;line-height:1.3}
+.it{font-family:var(--hf);font-size:1.12em;line-height:1.22;font-weight:var(--hw,600)}
+.place,.addr{color:var(--mute);font-size:.9em}
+.meta{display:flex;flex-wrap:wrap;gap:.1em 1em;font-size:.84em;margin-top:.25em}
+.meta dt{display:inline;color:var(--mute)}
+.meta dd{display:inline;margin-inline-start:.3em;font-weight:600}
+.note{font-size:.88em;font-style:italic;margin-top:.25em}
+
+.dt{font-family:var(--hf);font-weight:var(--hw,700)}
+.dn b{font-weight:700}
+.cover-body{display:flex;flex-direction:column}
+.c-title{font-family:var(--hf);font-weight:var(--hw,700);line-height:1.02}
+.c-sub{margin-top:.6em}
+.c-trav{margin-top:.8em;font-size:.95em}
+.c-route{margin-top:1.2em}
+.c-stats{display:flex;gap:1.6em;margin-top:auto}
+.g-row{display:grid;grid-template-columns:2.4em 4.6em minmax(0,1fr);gap:.8em;padding:.42em 0;align-items:baseline}
+.g-n{font-family:var(--mf);color:var(--acc);font-weight:700}
+.g-d{font-family:var(--mf);font-size:.9em;color:var(--mute)}
+.g-t{font-weight:600}
+.g-p{display:block;font-weight:400;color:var(--mute);font-size:.92em}
+.sec{font-family:var(--hf);font-size:1.25em;font-weight:var(--hw,700);line-height:1.1;margin-bottom:.5em}
+.sec+.sec,.blk+.sec,.pk+.sec{margin-top:1.3em}
+.bk{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:.8em;padding:.3em 0;font-size:.92em}
+.bk b{font-family:var(--mf)}
+.grp{margin-bottom:.9em;break-inside:avoid}
+.grp h3{font-size:.7em;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin-bottom:.35em}
+.pk{display:flex;gap:.6em;align-items:baseline;padding:.12em 0}
+.box{flex:none;width:.8em;height:.8em;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(.08em)}
+.box.on{background:var(--ink)}
+.cols{columns:2;column-gap:1.6em}
+.ct{padding:.4em 0;break-inside:avoid}
+.ct b{display:block}
+.ct span{display:block;font-size:.9em;color:var(--mute)}
+.ct .ph{color:var(--ink);font-family:var(--mf);font-weight:600}
+.local{margin-top:1.2em;font-size:.84em;color:var(--mute)}
+.note-text{font-size:.95em}
+.ruled{position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm))}
+.sum-days{columns:3;column-gap:1.4em;column-fill:balance}
+.sum-day{break-inside:avoid;margin-bottom:.9em}
+.sum-day h3{font-family:var(--hf);font-size:1.02em;line-height:1.2;border-bottom:1px solid var(--line);padding-bottom:.2em;margin-bottom:.3em}
+.sum-day h3 small{display:block;font-family:var(--bf);font-weight:400;font-size:.82em;color:var(--mute)}
+.sum-row{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:.4em;padding:.12em 0;font-size:.92em;line-height:1.25}
+.sum-row time{font-family:var(--mf);font-weight:700;font-variant-numeric:tabular-nums}
+.sum-row em{font-style:normal;color:var(--mute)}
+.sum-foot{display:flex;flex-wrap:wrap;gap:.3em 1.6em;font-size:.86em;margin-top:.5em;padding-top:.5em;border-top:1px solid var(--line)}
+html[dir=rtl] .page,html[dir=rtl] body{--mf:var(--bf)}
+html[dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] .when .t-start,html[dir=rtl] .when .t-end,html[dir=rtl] .when .t-dur,html[dir=rtl] .when .zone{direction:ltr;text-align:right;unicode-bidi:isolate}
+@media print{
+  html,body{margin:0}
+  .sheets{display:block;padding:0;background:none;min-height:0}
+  .page{box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-minimal{--bg:#fcfcfa;--ink:#0d0d0d;--mute:#6c6c68;--acc:#ff4a1c;--acc2:#0d0d0d;--line:#e3e3de;--hf:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--bf:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--mf:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;--hw:800;--r:2px}
+.theme-minimal .pg-foot{border-top:1px solid var(--line);margin-top:.6em;font-family:var(--mf)}
+.theme-minimal .cover-body{justify-content:flex-end}
+.theme-minimal .c-kicker{order:1;font-family:var(--mf);font-size:.85em;color:var(--mute);margin-bottom:auto;padding-top:.3em;border-top:3px solid #0d0d0d;padding-top:.8em}
+.theme-minimal .c-title{order:2;font-size:4.2em;letter-spacing:-.045em;line-height:.9;margin-top:1.2em}
+.theme-minimal .c-title::after{content:"";display:block;width:2.4em;height:.14em;background:#ff4a1c;margin-top:.3em}
+.theme-minimal .c-sub{order:3;font-size:1.25em;font-weight:300;margin-top:1em;max-width:22em}
+.theme-minimal .c-trav{order:4;font-family:var(--mf);font-size:.82em;color:var(--mute)}
+.theme-minimal .c-route{order:5;font-family:var(--mf);font-size:.82em;margin-top:2em;border-top:1px solid var(--line);padding-top:.7em;display:flex;flex-wrap:wrap;gap:.2em 1.4em}
+.theme-minimal .c-route li::before{content:"○ ";color:#ff4a1c}
+.theme-minimal .c-stats{order:6;margin-top:1.6em;font-family:var(--mf);font-size:.85em;color:var(--mute)}
+.theme-minimal .c-stats b{font-family:var(--hf);font-size:2.6em;font-weight:800;color:#0d0d0d;display:block;line-height:1;letter-spacing:-.04em}
+.theme-minimal .sec{font-size:1.9em;letter-spacing:-.03em}
+.theme-minimal .dn{font-family:var(--mf);font-size:.8em;color:var(--mute);text-transform:uppercase;letter-spacing:.14em;display:flex;align-items:flex-end;gap:.6em}
+.theme-minimal .dn b{font-family:var(--hf);font-size:6.4em;line-height:.74;letter-spacing:-.06em;color:#ff4a1c;font-weight:800;margin-top:.1em}
+.theme-minimal .pg-head{padding-bottom:.9em;border-bottom:3px solid #0d0d0d}
+.theme-minimal .dt{font-size:1.9em;letter-spacing:-.03em;line-height:1.05;margin-top:.5em}
+.theme-minimal .dd{font-family:var(--mf);font-size:.88em;margin-top:.5em;color:var(--mute)}
+.theme-minimal .dp{font-weight:600;margin-top:.1em}
+.theme-minimal .item{border-top:1px solid var(--line);padding:.6em 0}
+.theme-minimal .items{margin-top:0}
+.theme-minimal .item:first-child{border-top:0}
+.theme-minimal .it{letter-spacing:-.015em;font-size:1.1em}
+.theme-minimal .kind{font-family:var(--mf);font-weight:500;letter-spacing:.08em}
+.theme-minimal .t-start{letter-spacing:-.03em;font-weight:500}
+.theme-minimal .g-n{color:#ff4a1c}
+.theme-minimal .g-row{border-top:1px solid var(--line)}
+.theme-minimal .box{border-radius:50%}
+.theme-minimal .grp h3{font-family:var(--mf);font-weight:500}
+.theme-minimal .sum-day h3{border-bottom:2px solid #0d0d0d;font-weight:800}
+.theme-minimal .sum-foot b{color:#ff4a1c}
+.theme-minimal .ph-title{letter-spacing:-.04em;font-size:2.3rem;line-height:.95}
+.theme-minimal .status{border:0;border-left:4px solid #ff4a1c;border-radius:0;background:#f2f2ee}
+.theme-minimal .tab{border-radius:2px;border-color:transparent;background:#f2f2ee}
+.theme-minimal .tab[aria-selected=true]{background:#0d0d0d;color:#fff}
+
+</style>
+</head>
+<body>
+<div class="sheets">
+<section class="page cover theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body cover-body">
+<p class="c-kicker">March 26 – 30, 2026</p>
+<h1 class="c-title" dir="auto">Tokyo in blossom</h1>
+<p class="c-sub" dir="auto">Five days of cherry trees, trains and noodles</p>
+<p class="c-trav" dir="auto">Priya Raman · Tom Ellery</p>
+<ul class="c-route"><li dir="auto">London</li><li dir="auto">Tokyo</li><li dir="auto">Tokyo · Kyoto</li><li dir="auto">Tokyo · London</li></ul>
+<div class="c-stats"><span><b>4</b> nights</span><span><b>5</b> days</span></div>
+</div>
+</section>
+<section class="page glance theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Trip at a glance</h2></header>
+<div class="pg-body"><ol><li class="g-row"><span class="g-n">1</span><span class="g-d">Thu, Mar 26</span><span class="g-t" dir="auto">Fly to Tokyo<span class="g-p">London</span></span></li><li class="g-row"><span class="g-n">2</span><span class="g-d">Fri, Mar 27</span><span class="g-t" dir="auto">Arrive and unwind<span class="g-p">Tokyo</span></span></li><li class="g-row"><span class="g-n">3</span><span class="g-d">Sat, Mar 28</span><span class="g-t" dir="auto">Markets and shrines<span class="g-p">Tokyo</span></span></li><li class="g-row"><span class="g-n">4</span><span class="g-d">Sun, Mar 29</span><span class="g-t" dir="auto">Day trip to Kyoto<span class="g-p">Tokyo · Kyoto</span></span></li><li class="g-row"><span class="g-n">5</span><span class="g-d">Mon, Mar 30</span><span class="g-t" dir="auto">Fly home<span class="g-p">Tokyo · London</span></span></li></ol><h2 class="sec">Bookings</h2><div class="bk"><b>Thu, Mar 26</b><span dir="auto">Flight 214 to Tokyo</span><b dir="auto">K7P4QD</b></div><div class="bk"><b>Fri, Mar 27</b><span dir="auto">Hotel Kasumi Garden</span><b dir="auto">HKG-55120</b></div><div class="bk"><b>Sat, Mar 28</b><span dir="auto">Tempura lunch</span><b dir="auto">TEMP-18</b></div><div class="bk"><b>Sun, Mar 29</b><span dir="auto">Bullet train to Kyoto</span><b dir="auto">NZ-2331</b></div><div class="bk"><b>Sun, Mar 29</b><span dir="auto">Bullet train to Tokyo</span><b dir="auto">NZ-2377</b></div><div class="bk"><b>Mon, Mar 30</b><span dir="auto">Flight 215 to London</span><b dir="auto">K7P4QD</b></div><p class="local">All times are local to each place.</p></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>2</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>1</b></p>
+<h2 class="dt" dir="auto">Fly to Tokyo</h2>
+<p class="dd">Thursday, March 26 · <span class="dz">London GMT</span></p>
+<p class="dp" dir="auto">London</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-transfer" data-s="1774510800000" data-e="1774514100000" data-etz="Europe/London" data-tz="Europe/London">
+<div class="when"><span class="t-start">07:40</span><span class="t-end"><i>→</i> 08:35</span><span class="t-dur">55 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Train to the airport</h3><p class="place" dir="auto">Home → Terminal 3</p></div>
+</li>
+<li class="item k-flight" data-s="1774522500000" data-e="1774568400000" data-etz="Asia/Tokyo" data-tz="Europe/London">
+<div class="when"><span class="t-start">10:55</span><span class="t-end"><i>→</i> 08:40<span class="shift">+1</span></span><span class="t-endday">Fri, Mar 27</span><span class="zone">Tokyo GMT+9</span><span class="t-dur">12 h 45 min</span></div>
+<div class="what"><p class="kind">Flight</p><h3 class="it" dir="auto">Flight 214 to Tokyo</h3><p class="place" dir="auto">London → Tokyo Haneda</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">K7P4QD</dd></div></dl><p class="note" dir="auto">Window seats 31A and 31B.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>3</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>2</b></p>
+<h2 class="dt" dir="auto">Arrive and unwind</h2>
+<p class="dd">Friday, March 27 · <span class="dz">Tokyo GMT+9</span></p>
+<p class="dp" dir="auto">Tokyo</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-transfer" data-s="1774572600000" data-e="1774575900000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">09:50</span><span class="t-end"><i>→</i> 10:45</span><span class="t-dur">55 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Train to the hotel</h3><p class="place" dir="auto">Haneda → Ueno</p></div>
+</li>
+<li class="item k-hotel" data-s="1774591200000" data-e="1774836000000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">15:00</span><span class="t-end"><i>→</i> 11:00<span class="shift">+3</span></span><span class="t-endday">Mon, Mar 30</span><span class="t-dur">3 nights</span></div>
+<div class="what"><p class="kind">Stay</p><h3 class="it" dir="auto">Hotel Kasumi Garden</h3><p class="addr" dir="auto">1-2-3 Example-cho, Taito-ku, Tokyo</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">HKG-55120</dd></div><div><dt>Contact</dt><dd dir="auto">+81 3 5550 0100</dd></div></dl><p class="note" dir="auto">Bags can wait at the desk from 11:00.</p></div>
+</li>
+<li class="item k-activity" data-s="1774596600000" data-e="1774603800000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">16:30</span><span class="t-end"><i>→</i> 18:30</span><span class="t-dur">2 h</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Walk in Ueno Park</h3><p class="place" dir="auto">Ueno Park</p><p class="note" dir="auto">Cherry trees are lit after dark.</p></div>
+</li>
+<li class="item k-meal" data-s="1774607400000" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">19:30</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Ramen near the hotel</h3></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>4</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>3</b></p>
+<h2 class="dt" dir="auto">Markets and shrines</h2>
+<p class="dd">Saturday, March 28 · <span class="dz">Tokyo GMT+9</span></p>
+<p class="dp" dir="auto">Tokyo</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-meal" data-s="1774652400000" data-e="1774657800000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">08:00</span><span class="t-end"><i>→</i> 09:30</span><span class="t-dur">1 h 30 min</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Breakfast at the outer market</h3><p class="place" dir="auto">Tsukiji</p></div>
+</li>
+<li class="item k-activity" data-s="1774663200000" data-e="1774670400000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">11:00</span><span class="t-end"><i>→</i> 13:00</span><span class="t-dur">2 h</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Senso-ji temple</h3><p class="place" dir="auto">Asakusa</p></div>
+</li>
+<li class="item k-meal" data-s="1774671300000" data-e="1774675800000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">13:15</span><span class="t-end"><i>→</i> 14:30</span><span class="t-dur">1 h 15 min</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Tempura lunch</h3><dl class="meta"><div><dt>Ref</dt><dd dir="auto">TEMP-18</dd></div></dl><p class="note" dir="auto">Table for two, booked.</p></div>
+</li>
+<li class="item k-activity" data-s="1774679400000" data-e="1774686600000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">15:30</span><span class="t-end"><i>→</i> 17:30</span><span class="t-dur">2 h</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Sumida river walk</h3></div>
+</li>
+<li class="item k-meal" data-s="1774692000000" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">19:00</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Izakaya dinner</h3></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>5</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>4</b></p>
+<h2 class="dt" dir="auto">Day trip to Kyoto</h2>
+<p class="dd">Sunday, March 29 · <span class="dz">Tokyo GMT+9</span></p>
+<p class="dp" dir="auto">Tokyo · Kyoto</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-train" data-s="1774737180000" data-e="1774745700000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">07:33</span><span class="t-end"><i>→</i> 09:55</span><span class="t-dur">2 h 22 min</span></div>
+<div class="what"><p class="kind">Train</p><h3 class="it" dir="auto">Bullet train to Kyoto</h3><p class="place" dir="auto">Tokyo Station → Kyoto Station</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">NZ-2331</dd></div></dl><p class="note" dir="auto">Reserved cars 7 and 8, seats 12 C and D.</p></div>
+</li>
+<li class="item k-activity" data-s="1774748400000" data-e="1774755000000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">10:40</span><span class="t-end"><i>→</i> 12:30</span><span class="t-dur">1 h 50 min</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Philosopher&#39;s Path</h3><p class="place" dir="auto">Kyoto</p></div>
+</li>
+<li class="item k-meal" data-s="1774755900000" data-e="1774759500000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">12:45</span><span class="t-end"><i>→</i> 13:45</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">Meal</p><h3 class="it" dir="auto">Soba lunch</h3></div>
+</li>
+<li class="item k-activity" data-s="1774762200000" data-e="1774771200000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">14:30</span><span class="t-end"><i>→</i> 17:00</span><span class="t-dur">2 h 30 min</span></div>
+<div class="what"><p class="kind">Activity</p><h3 class="it" dir="auto">Fushimi Inari shrine</h3><p class="place" dir="auto">Kyoto</p></div>
+</li>
+<li class="item k-train" data-s="1774776960000" data-e="1774785420000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">18:36</span><span class="t-end"><i>→</i> 20:57</span><span class="t-dur">2 h 21 min</span></div>
+<div class="what"><p class="kind">Train</p><h3 class="it" dir="auto">Bullet train to Tokyo</h3><p class="place" dir="auto">Kyoto Station → Tokyo Station</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">NZ-2377</dd></div></dl></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>6</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>Day</span> <b>5</b></p>
+<h2 class="dt" dir="auto">Fly home</h2>
+<p class="dd">Monday, March 30 · <span class="dz">Tokyo GMT+9</span></p>
+<p class="dp" dir="auto">Tokyo · London</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-note">
+<div class="when"><span class="t-none">—</span></div>
+<div class="what"><p class="kind">Note</p><h3 class="it" dir="auto">Check out by 11:00</h3><p class="note" dir="auto">Leave the room key at the desk.</p></div>
+</li>
+<li class="item k-transfer" data-s="1774833300000" data-e="1774836600000" data-etz="Asia/Tokyo" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">10:15</span><span class="t-end"><i>→</i> 11:10</span><span class="t-dur">55 min</span></div>
+<div class="what"><p class="kind">Transfer</p><h3 class="it" dir="auto">Train to the airport</h3><p class="place" dir="auto">Ueno → Haneda</p></div>
+</li>
+<li class="item k-flight" data-s="1774843800000" data-e="1774886400000" data-etz="Europe/London" data-tz="Asia/Tokyo">
+<div class="when"><span class="t-start">13:10</span><span class="t-end"><i>→</i> 17:00</span><span class="zone">London GMT+1</span><span class="t-dur">11 h 50 min</span></div>
+<div class="what"><p class="kind">Flight</p><h3 class="it" dir="auto">Flight 215 to London</h3><p class="place" dir="auto">Tokyo Haneda → London</p><dl class="meta"><div><dt>Ref</dt><dd dir="auto">K7P4QD</dd></div></dl><p class="note" dir="auto">The UK clocks went forward on 29 March.</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>7</span></footer>
+</section>
+<section class="page pack theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Packing list</h2></header>
+<div class="pg-body"><div class="cols"><div class="grp"><div class="pk"><span class="box"></span><span dir="auto">Reusable bag</span></div><div class="pk"><span class="box"></span><span dir="auto">Small gifts for the host</span></div></div><div class="grp"><h3 dir="auto">Clothes</h3><div class="pk"><span class="box"></span><span dir="auto">Light rain jacket</span></div><div class="pk"><span class="box"></span><span dir="auto">Walking shoes</span></div><div class="pk"><span class="box"></span><span dir="auto">Layers for cool evenings</span></div></div><div class="grp"><h3 dir="auto">Tech</h3><div class="pk"><span class="box"></span><span dir="auto">Phone and charger</span></div><div class="pk"><span class="box"></span><span dir="auto">Plug adapter (type A)</span></div><div class="pk"><span class="box"></span><span dir="auto">Pocket wifi confirmation</span></div></div></div></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>8</span></footer>
+</section>
+<section class="page docs theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body"><h2 class="sec">Emergency contacts</h2><div class="cols blk"><div class="ct"><b dir="auto">Hotel Kasumi Garden</b><span dir="auto">Front desk</span><span class="ph">+81 3 5550 0100</span></div><div class="ct"><b dir="auto">Priya&#39;s sister</b><span dir="auto">Home contact</span><span class="ph">+44 7700 900123</span></div><div class="ct"><b dir="auto">Emergency (police)</b><span class="ph">110</span></div><div class="ct"><b dir="auto">Emergency (ambulance)</b><span class="ph">119</span></div></div><h2 class="sec">Documents</h2><div class="pk"><span class="box on"></span><span dir="auto">Passports <span class="dnote" dir="auto">· Valid for the whole stay</span></span></div><div class="pk"><span class="box"></span><span dir="auto">Hotel booking, printed <span class="dnote" dir="auto">· Ref. HKG-55120</span></span></div><div class="pk"><span class="box"></span><span dir="auto">Travel insurance policy</span></div><div class="pk"><span class="box"></span><span dir="auto">Train reservations</span></div><h2 class="sec">Notes</h2><p class="note-text" dir="auto">Cash is still useful at small shops and shrines.<br>Every time on these pages is local to the place.</p></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>9</span></footer>
+</section>
+<section class="page blank theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Notes</h2></header>
+<div class="pg-body"><div class="ruled"></div></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>10</span></footer>
+</section>
+<section class="page blank theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Notes</h2></header>
+<div class="pg-body"><div class="ruled"></div></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>11</span></footer>
+</section>
+<section class="page blank theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">Notes</h2></header>
+<div class="pg-body"><div class="ruled"></div></div>
+<footer class="pg-foot"><span dir="auto">Tokyo in blossom</span><span>12</span></footer>
+</section>
+</div>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.page').forEach(function(c){var b=c.querySelector('.pg-body');if(!b)return;var mx=parseFloat(c.getAttribute('data-max')||'1');var s=mx;c.style.setProperty('--scale',String(s));function over(){return b.scrollHeight>b.clientHeight+3||b.scrollWidth>b.clientWidth+3}while(over()&&s>0.4){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

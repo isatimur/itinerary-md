@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "itinerary-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone. Install via /plugin marketplace add isatimur/itinerary-md or npx skills add isatimur/itinerary-md.",
+  "plugins": [
+    {
+      "name": "itinerary-md",
+      "source": "./",
+      "description": "itinerary-md skill: trip details → JSON → validate against real time zones → theme previews → booklet, summary, phone page and .ics.",
+      "homepage": "https://isatimur.github.io/itinerary-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

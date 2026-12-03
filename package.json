@@ -1,0 +1,53 @@
+{
+  "name": "itinerary-md",
+  "version": "0.1.0",
+  "description": "Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "itinerary-md": "cli/itinerary-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "itinerary",
+    "travel",
+    "trip-planner",
+    "ics",
+    "time-zones",
+    "print",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/itinerary-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/itinerary-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/itinerary-md/issues"
+  },
+  "license": "MIT"
+}

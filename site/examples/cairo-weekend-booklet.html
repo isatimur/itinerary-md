@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عطلة نهاية الأسبوع في القاهرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+@page{size:148mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-thickness:.06em;text-underline-offset:.15em}
+.sheets{background:#d9d9d4;min-height:100vh;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:28px 16px}
+.page{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.4;overflow-wrap:anywhere;
+  font-size:calc(var(--k) * var(--scale, 1) * 10.4pt);padding:calc(var(--k)*12mm) calc(var(--k)*12mm) calc(var(--k)*8mm);
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.16)}
+.pg-head{flex:none}
+.pg-body{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+.pg-foot{flex:none;display:flex;justify-content:space-between;gap:1em;font-size:.72em;color:var(--mute);padding-top:.8em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview-pair{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c;text-align:center}
+.preview figcaption span{color:#5f6368;font-weight:400}
+
+.k-flight,.k-train,.k-transfer{--kc:var(--acc)}
+.k-hotel{--kc:var(--acc2)}
+.k-meal,.k-activity,.k-note{--kc:var(--mute)}
+.items{margin-top:.2em}
+.item{display:grid;grid-template-columns:5.7em minmax(0,1fr);column-gap:.9em;padding:.5em 0;break-inside:avoid}
+.when{font-family:var(--mf);line-height:1.25;font-size:.92em}
+.t-start{display:block;font-size:1.2em;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.t-none{display:block;color:var(--mute);font-size:1.1em}
+.t-end{display:block;color:var(--mute);font-variant-numeric:tabular-nums}
+.t-end i{font-style:normal;opacity:.7}
+.shift{font-size:.72em;font-weight:700;vertical-align:.45em;margin-inline-start:.15em;color:var(--acc)}
+.t-endday{display:block;font-size:.76em;color:var(--mute)}
+.zone{display:block;font-size:.76em;color:var(--mute)}
+.t-dur{display:block;font-size:.78em;color:var(--mute);margin-top:.2em}
+.what{min-width:0}
+.kind{font-size:.66em;text-transform:uppercase;letter-spacing:.13em;color:var(--kc);font-weight:700;line-height:1.3}
+.it{font-family:var(--hf);font-size:1.12em;line-height:1.22;font-weight:var(--hw,600)}
+.place,.addr{color:var(--mute);font-size:.9em}
+.meta{display:flex;flex-wrap:wrap;gap:.1em 1em;font-size:.84em;margin-top:.25em}
+.meta dt{display:inline;color:var(--mute)}
+.meta dd{display:inline;margin-inline-start:.3em;font-weight:600}
+.note{font-size:.88em;font-style:italic;margin-top:.25em}
+
+.dt{font-family:var(--hf);font-weight:var(--hw,700)}
+.dn b{font-weight:700}
+.cover-body{display:flex;flex-direction:column}
+.c-title{font-family:var(--hf);font-weight:var(--hw,700);line-height:1.02}
+.c-sub{margin-top:.6em}
+.c-trav{margin-top:.8em;font-size:.95em}
+.c-route{margin-top:1.2em}
+.c-stats{display:flex;gap:1.6em;margin-top:auto}
+.g-row{display:grid;grid-template-columns:2.4em 4.6em minmax(0,1fr);gap:.8em;padding:.42em 0;align-items:baseline}
+.g-n{font-family:var(--mf);color:var(--acc);font-weight:700}
+.g-d{font-family:var(--mf);font-size:.9em;color:var(--mute)}
+.g-t{font-weight:600}
+.g-p{display:block;font-weight:400;color:var(--mute);font-size:.92em}
+.sec{font-family:var(--hf);font-size:1.25em;font-weight:var(--hw,700);line-height:1.1;margin-bottom:.5em}
+.sec+.sec,.blk+.sec,.pk+.sec{margin-top:1.3em}
+.bk{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:.8em;padding:.3em 0;font-size:.92em}
+.bk b{font-family:var(--mf)}
+.grp{margin-bottom:.9em;break-inside:avoid}
+.grp h3{font-size:.7em;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin-bottom:.35em}
+.pk{display:flex;gap:.6em;align-items:baseline;padding:.12em 0}
+.box{flex:none;width:.8em;height:.8em;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(.08em)}
+.box.on{background:var(--ink)}
+.cols{columns:2;column-gap:1.6em}
+.ct{padding:.4em 0;break-inside:avoid}
+.ct b{display:block}
+.ct span{display:block;font-size:.9em;color:var(--mute)}
+.ct .ph{color:var(--ink);font-family:var(--mf);font-weight:600}
+.local{margin-top:1.2em;font-size:.84em;color:var(--mute)}
+.note-text{font-size:.95em}
+.ruled{position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm - 1px),var(--line) calc(var(--k)*8mm))}
+.sum-days{columns:3;column-gap:1.4em;column-fill:balance}
+.sum-day{break-inside:avoid;margin-bottom:.9em}
+.sum-day h3{font-family:var(--hf);font-size:1.02em;line-height:1.2;border-bottom:1px solid var(--line);padding-bottom:.2em;margin-bottom:.3em}
+.sum-day h3 small{display:block;font-family:var(--bf);font-weight:400;font-size:.82em;color:var(--mute)}
+.sum-row{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:.4em;padding:.12em 0;font-size:.92em;line-height:1.25}
+.sum-row time{font-family:var(--mf);font-weight:700;font-variant-numeric:tabular-nums}
+.sum-row em{font-style:normal;color:var(--mute)}
+.sum-foot{display:flex;flex-wrap:wrap;gap:.3em 1.6em;font-size:.86em;margin-top:.5em;padding-top:.5em;border-top:1px solid var(--line)}
+html[dir=rtl] .page,html[dir=rtl] body{--mf:var(--bf)}
+html[dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] .when .t-start,html[dir=rtl] .when .t-end,html[dir=rtl] .when .t-dur,html[dir=rtl] .when .zone{direction:ltr;text-align:right;unicode-bidi:isolate}
+@media print{
+  html,body{margin:0}
+  .sheets{display:block;padding:0;background:none;min-height:0}
+  .page{box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-minimal{--bg:#fcfcfa;--ink:#0d0d0d;--mute:#6c6c68;--acc:#ff4a1c;--acc2:#0d0d0d;--line:#e3e3de;--hf:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--bf:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--mf:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;--hw:800;--r:2px}
+.theme-minimal .pg-foot{border-top:1px solid var(--line);margin-top:.6em;font-family:var(--mf)}
+.theme-minimal .cover-body{justify-content:flex-end}
+.theme-minimal .c-kicker{order:1;font-family:var(--mf);font-size:.85em;color:var(--mute);margin-bottom:auto;padding-top:.3em;border-top:3px solid #0d0d0d;padding-top:.8em}
+.theme-minimal .c-title{order:2;font-size:4.2em;letter-spacing:-.045em;line-height:.9;margin-top:1.2em}
+.theme-minimal .c-title::after{content:"";display:block;width:2.4em;height:.14em;background:#ff4a1c;margin-top:.3em}
+.theme-minimal .c-sub{order:3;font-size:1.25em;font-weight:300;margin-top:1em;max-width:22em}
+.theme-minimal .c-trav{order:4;font-family:var(--mf);font-size:.82em;color:var(--mute)}
+.theme-minimal .c-route{order:5;font-family:var(--mf);font-size:.82em;margin-top:2em;border-top:1px solid var(--line);padding-top:.7em;display:flex;flex-wrap:wrap;gap:.2em 1.4em}
+.theme-minimal .c-route li::before{content:"○ ";color:#ff4a1c}
+.theme-minimal .c-stats{order:6;margin-top:1.6em;font-family:var(--mf);font-size:.85em;color:var(--mute)}
+.theme-minimal .c-stats b{font-family:var(--hf);font-size:2.6em;font-weight:800;color:#0d0d0d;display:block;line-height:1;letter-spacing:-.04em}
+.theme-minimal .sec{font-size:1.9em;letter-spacing:-.03em}
+.theme-minimal .dn{font-family:var(--mf);font-size:.8em;color:var(--mute);text-transform:uppercase;letter-spacing:.14em;display:flex;align-items:flex-end;gap:.6em}
+.theme-minimal .dn b{font-family:var(--hf);font-size:6.4em;line-height:.74;letter-spacing:-.06em;color:#ff4a1c;font-weight:800;margin-top:.1em}
+.theme-minimal .pg-head{padding-bottom:.9em;border-bottom:3px solid #0d0d0d}
+.theme-minimal .dt{font-size:1.9em;letter-spacing:-.03em;line-height:1.05;margin-top:.5em}
+.theme-minimal .dd{font-family:var(--mf);font-size:.88em;margin-top:.5em;color:var(--mute)}
+.theme-minimal .dp{font-weight:600;margin-top:.1em}
+.theme-minimal .item{border-top:1px solid var(--line);padding:.6em 0}
+.theme-minimal .items{margin-top:0}
+.theme-minimal .item:first-child{border-top:0}
+.theme-minimal .it{letter-spacing:-.015em;font-size:1.1em}
+.theme-minimal .kind{font-family:var(--mf);font-weight:500;letter-spacing:.08em}
+.theme-minimal .t-start{letter-spacing:-.03em;font-weight:500}
+.theme-minimal .g-n{color:#ff4a1c}
+.theme-minimal .g-row{border-top:1px solid var(--line)}
+.theme-minimal .box{border-radius:50%}
+.theme-minimal .grp h3{font-family:var(--mf);font-weight:500}
+.theme-minimal .sum-day h3{border-bottom:2px solid #0d0d0d;font-weight:800}
+.theme-minimal .sum-foot b{color:#ff4a1c}
+.theme-minimal .ph-title{letter-spacing:-.04em;font-size:2.3rem;line-height:.95}
+.theme-minimal .status{border:0;border-left:4px solid #ff4a1c;border-radius:0;background:#f2f2ee}
+.theme-minimal .tab{border-radius:2px;border-color:transparent;background:#f2f2ee}
+.theme-minimal .tab[aria-selected=true]{background:#0d0d0d;color:#fff}
+
+</style>
+</head>
+<body>
+<div class="sheets">
+<section class="page cover theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body cover-body">
+<p class="c-kicker">23–26 أبريل 2026</p>
+<h1 class="c-title" dir="auto">عطلة نهاية الأسبوع في القاهرة</h1>
+<p class="c-sub" dir="auto">أربعة أيام بين الأهرامات والنيل</p>
+<p class="c-trav" dir="auto">ليلى النجار · كريم النجار</p>
+<ul class="c-route"><li dir="auto">دبي · القاهرة</li><li dir="auto">الجيزة</li><li dir="auto">وسط القاهرة</li><li dir="auto">القاهرة · دبي</li></ul>
+<div class="c-stats"><span><b>3</b> ليال</span><span><b>4</b> أيام</span></div>
+</div>
+</section>
+<section class="page glance theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">الرحلة باختصار</h2></header>
+<div class="pg-body"><ol><li class="g-row"><span class="g-n">1</span><span class="g-d">الخميس، 23 أبريل</span><span class="g-t" dir="auto">الوصول إلى القاهرة<span class="g-p">دبي · القاهرة</span></span></li><li class="g-row"><span class="g-n">2</span><span class="g-d">الجمعة، 24 أبريل</span><span class="g-t" dir="auto">الأهرامات<span class="g-p">الجيزة</span></span></li><li class="g-row"><span class="g-n">3</span><span class="g-d">السبت، 25 أبريل</span><span class="g-t" dir="auto">المدينة القديمة<span class="g-p">وسط القاهرة</span></span></li><li class="g-row"><span class="g-n">4</span><span class="g-d">الأحد، 26 أبريل</span><span class="g-t" dir="auto">العودة إلى دبي<span class="g-p">القاهرة · دبي</span></span></li></ol><h2 class="sec">الحجوزات</h2><div class="bk"><b>الخميس، 23 أبريل</b><span dir="auto">رحلة من دبي إلى القاهرة</span><b dir="auto">QX4821</b></div><div class="bk"><b>الخميس، 23 أبريل</b><span dir="auto">فندق ضفاف النيل</span><b dir="auto">DN-70412</b></div><div class="bk"><b>الجمعة، 24 أبريل</b><span dir="auto">زيارة الأهرامات مع مرشد</span><b dir="auto">GZ-205</b></div><div class="bk"><b>الأحد، 26 أبريل</b><span dir="auto">رحلة من القاهرة إلى دبي</span><b dir="auto">QX4822</b></div><p class="local">كل الأوقات بالتوقيت المحلي.</p></div>
+<footer class="pg-foot"><span dir="auto">عطلة نهاية الأسبوع في القاهرة</span><span>2</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>اليوم</span> <b>1</b></p>
+<h2 class="dt" dir="auto">الوصول إلى القاهرة</h2>
+<p class="dd">الخميس، 23 أبريل · <span class="dz">Cairo GMT+2</span></p>
+<p class="dp" dir="auto">دبي · القاهرة</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-flight" data-s="1776958800000" data-e="1776976800000" data-etz="Africa/Cairo" data-tz="Asia/Dubai">
+<div class="when"><span class="t-start">19:40</span><span class="zone">Dubai GMT+4</span><span class="t-end"><i>→</i> 22:40</span><span class="zone">Cairo GMT+2</span><span class="t-dur">5 h</span></div>
+<div class="what"><p class="kind">رحلة جوية</p><h3 class="it" dir="auto">رحلة من دبي إلى القاهرة</h3><p class="place" dir="auto">مطار دبي الدولي → مطار القاهرة</p><dl class="meta"><div><dt>المرجع</dt><dd dir="auto">QX4821</dd></div></dl></div>
+</li>
+<li class="item k-transfer" data-s="1776978000000" data-e="1776980100000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">23:00</span><span class="t-end"><i>→</i> 23:35</span><span class="t-dur">35 min</span></div>
+<div class="what"><p class="kind">تنقل</p><h3 class="it" dir="auto">سيارة من المطار إلى الفندق</h3><p class="place" dir="auto">مطار القاهرة → فندق ضفاف النيل</p></div>
+</li>
+<li class="item k-hotel" data-s="1776980400000" data-e="1777194000000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">23:40</span><span class="t-end"><i>→</i> 12:00<span class="shift">+3</span></span><span class="t-endday">الأحد، 26 أبريل</span><span class="t-dur">3 ليال</span></div>
+<div class="what"><p class="kind">إقامة</p><h3 class="it" dir="auto">فندق ضفاف النيل</h3><p class="addr" dir="auto">شارع المثال 5، القاهرة</p><dl class="meta"><div><dt>المرجع</dt><dd dir="auto">DN-70412</dd></div><div><dt>التواصل</dt><dd dir="auto">+20 2 5555 0100</dd></div></dl></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">عطلة نهاية الأسبوع في القاهرة</span><span>3</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>اليوم</span> <b>2</b></p>
+<h2 class="dt" dir="auto">الأهرامات</h2>
+<p class="dd">الجمعة، 24 أبريل · <span class="dz">Cairo GMT+3</span></p>
+<p class="dp" dir="auto">الجيزة</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-note">
+<div class="when"><span class="t-none">—</span></div>
+<div class="what"><p class="kind">ملاحظة</p><h3 class="it" dir="auto">تتقدم الساعة ساعة واحدة عند منتصف الليل</h3><p class="note" dir="auto">التوقيت الصيفي يبدأ اليوم في مصر.</p></div>
+</li>
+<li class="item k-meal" data-s="1777012200000" data-e="1777015800000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">09:30</span><span class="t-end"><i>→</i> 10:30</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">وجبة</p><h3 class="it" dir="auto">إفطار متأخر في الفندق</h3></div>
+</li>
+<li class="item k-activity" data-s="1777019400000" data-e="1777032000000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">11:30</span><span class="t-end"><i>→</i> 15:00</span><span class="t-dur">3 h 30 min</span></div>
+<div class="what"><p class="kind">نشاط</p><h3 class="it" dir="auto">زيارة الأهرامات مع مرشد</h3><p class="place" dir="auto">هضبة الجيزة</p><dl class="meta"><div><dt>المرجع</dt><dd dir="auto">GZ-205</dd></div></dl><p class="note" dir="auto">خذوا قبعة وماء.</p></div>
+</li>
+<li class="item k-meal" data-s="1777032900000" data-e="1777037400000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">15:15</span><span class="t-end"><i>→</i> 16:30</span><span class="t-dur">1 h 15 min</span></div>
+<div class="what"><p class="kind">وجبة</p><h3 class="it" dir="auto">غداء قرب الأهرامات</h3></div>
+</li>
+<li class="item k-meal" data-s="1777051800000" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">20:30</span></div>
+<div class="what"><p class="kind">وجبة</p><h3 class="it" dir="auto">عشاء على النيل</h3></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">عطلة نهاية الأسبوع في القاهرة</span><span>4</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>اليوم</span> <b>3</b></p>
+<h2 class="dt" dir="auto">المدينة القديمة</h2>
+<p class="dd">السبت، 25 أبريل · <span class="dz">Cairo GMT+3</span></p>
+<p class="dp" dir="auto">وسط القاهرة</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-activity" data-s="1777100400000" data-e="1777111200000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">10:00</span><span class="t-end"><i>→</i> 13:00</span><span class="t-dur">3 h</span></div>
+<div class="what"><p class="kind">نشاط</p><h3 class="it" dir="auto">المتحف المصري</h3><p class="place" dir="auto">وسط القاهرة</p></div>
+</li>
+<li class="item k-meal" data-s="1777112100000" data-e="1777116600000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">13:15</span><span class="t-end"><i>→</i> 14:30</span><span class="t-dur">1 h 15 min</span></div>
+<div class="what"><p class="kind">وجبة</p><h3 class="it" dir="auto">غداء في المقهى</h3></div>
+</li>
+<li class="item k-activity" data-s="1777122000000" data-e="1777131000000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">16:00</span><span class="t-end"><i>→</i> 18:30</span><span class="t-dur">2 h 30 min</span></div>
+<div class="what"><p class="kind">نشاط</p><h3 class="it" dir="auto">جولة في الأسواق القديمة</h3></div>
+</li>
+<li class="item k-activity" data-s="1777134600000" data-e="1777138200000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">19:30</span><span class="t-end"><i>→</i> 20:30</span><span class="t-dur">1 h</span></div>
+<div class="what"><p class="kind">نشاط</p><h3 class="it" dir="auto">رحلة بالمركب الشراعي</h3><p class="place" dir="auto">كورنيش النيل</p></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">عطلة نهاية الأسبوع في القاهرة</span><span>5</span></footer>
+</section>
+<section class="page day theme-minimal" data-max="1.2" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><p class="dn"><span>اليوم</span> <b>4</b></p>
+<h2 class="dt" dir="auto">العودة إلى دبي</h2>
+<p class="dd">الأحد، 26 أبريل · <span class="dz">Cairo GMT+3</span></p>
+<p class="dp" dir="auto">القاهرة · دبي</p></header>
+<div class="pg-body"><ol class="items"><li class="item k-transfer" data-s="1777181400000" data-e="1777184100000" data-etz="Africa/Cairo" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">08:30</span><span class="t-end"><i>→</i> 09:15</span><span class="t-dur">45 min</span></div>
+<div class="what"><p class="kind">تنقل</p><h3 class="it" dir="auto">سيارة إلى المطار</h3><p class="place" dir="auto">فندق ضفاف النيل → مطار القاهرة</p></div>
+</li>
+<li class="item k-flight" data-s="1777191600000" data-e="1777205700000" data-etz="Asia/Dubai" data-tz="Africa/Cairo">
+<div class="when"><span class="t-start">11:20</span><span class="t-end"><i>→</i> 16:15</span><span class="zone">Dubai GMT+4</span><span class="t-dur">3 h 55 min</span></div>
+<div class="what"><p class="kind">رحلة جوية</p><h3 class="it" dir="auto">رحلة من القاهرة إلى دبي</h3><p class="place" dir="auto">مطار القاهرة → مطار دبي الدولي</p><dl class="meta"><div><dt>المرجع</dt><dd dir="auto">QX4822</dd></div></dl></div>
+</li></ol></div>
+<footer class="pg-foot"><span dir="auto">عطلة نهاية الأسبوع في القاهرة</span><span>6</span></footer>
+</section>
+<section class="page pack theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<header class="pg-head"><h2 class="sec">قائمة الأمتعة</h2></header>
+<div class="pg-body"><div class="cols"><div class="grp"><h3 dir="auto">الملابس</h3><div class="pk"><span class="box"></span><span dir="auto">ملابس قطنية خفيفة</span></div><div class="pk"><span class="box"></span><span dir="auto">قبعة</span></div><div class="pk"><span class="box"></span><span dir="auto">حذاء مريح للمشي</span></div></div><div class="grp"><h3 dir="auto">أخرى</h3><div class="pk"><span class="box"></span><span dir="auto">واقي الشمس</span></div><div class="pk"><span class="box"></span><span dir="auto">قارورة ماء</span></div><div class="pk"><span class="box"></span><span dir="auto">شاحن الهاتف</span></div></div></div></div>
+<footer class="pg-foot"><span dir="auto">عطلة نهاية الأسبوع في القاهرة</span><span>7</span></footer>
+</section>
+<section class="page docs theme-minimal" style="--w:148mm;--h:210mm;--k:1.0000">
+<div class="pg-body"><h2 class="sec">جهات اتصال الطوارئ</h2><div class="cols blk"><div class="ct"><b dir="auto">فندق ضفاف النيل</b><span dir="auto">الاستقبال</span><span class="ph">+20 2 5555 0100</span></div><div class="ct"><b dir="auto">الطوارئ</b><span class="ph">122</span></div></div><h2 class="sec">الوثائق</h2><div class="pk"><span class="box on"></span><span dir="auto">جوازات السفر</span></div><div class="pk"><span class="box"></span><span dir="auto">حجز الفندق <span class="dnote" dir="auto">· DN-70412</span></span></div><div class="pk"><span class="box"></span><span dir="auto">تذاكر الطيران</span></div><h2 class="sec">ملاحظات</h2><p class="note-text" dir="auto">كل الأوقات بالتوقيت المحلي لكل مكان.</p></div>
+<footer class="pg-foot"><span dir="auto">عطلة نهاية الأسبوع في القاهرة</span><span>8</span></footer>
+</section>
+</div>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.page').forEach(function(c){var b=c.querySelector('.pg-body');if(!b)return;var mx=parseFloat(c.getAttribute('data-max')||'1');var s=mx;c.style.setProperty('--scale',String(s));function over(){return b.scrollHeight>b.clientHeight+3||b.scrollWidth>b.clientWidth+3}while(over()&&s>0.4){s=Math.round((s-0.02)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

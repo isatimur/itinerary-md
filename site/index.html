@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itinerary · Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone.</title>
+<meta name="description" content="Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone. A printed booklet, a one-page summary, an offline phone page and a calendar file. An open-source agent skill.">
+<link rel="canonical" href="https://isatimur.github.io/itinerary-md/">
+<meta name="theme-color" content="#0c1826">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Itinerary">
+<meta property="og:description" content="Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone.">
+<meta property="og:url" content="https://isatimur.github.io/itinerary-md/">
+<meta property="og:image" content="https://isatimur.github.io/itinerary-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Itinerary: a printed trip booklet beside a phone showing the same trip with a now and next highlight.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="itinerary-md home"><i aria-hidden="true"></i>itinerary-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#outputs">Outputs</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="https://github.com/isatimur/itinerary-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero dark">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Itinerary · open-source agent skill</p>
+        <h1>Tell your agent about the trip, get a day-by-day itinerary for your pocket and your phone.</h1>
+        <p class="lede">Describe the trip in plain words. Your agent writes it down, checks every time against the real clocks of every place, and hands you a booklet to print and a page for your phone.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/tokyo-spring-phone.html?now=2026-03-28T02:30:00Z">Open a live phone page</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/itinerary-md</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="page p2" href="examples/vienna-zurich-booklet.html"><img src="shots/cover-luxe.jpg" width="896" height="1270" alt="The cover of a trip booklet in the luxury theme: black page, gold frame, an italic title"></a>
+        <a class="page p1" href="examples/douro-weekend-booklet.html"><img src="shots/day-luggage.jpg" width="896" height="1270" alt="A booklet day page in the luggage tag theme, in Portuguese: a red day stamp and a timed list of train, car and hotel"></a>
+        <a class="phone" href="examples/tokyo-spring-phone.html?now=2026-03-28T02:30:00Z"><img src="shots/phone-minimal.jpg" width="780" height="1560" alt="The phone page in the minimal theme: day tabs, and a now and next banner during a temple visit in Tokyo"></a>
+      </div>
+    </div>
+    <div class="board" role="presentation">
+      <div class="wrap board-row">
+        <div class="flap"><b>10:55</b><span>London → Tokyo, lands 08:40 +1</span><small>Flight 214 · 12 h 45 min · two zones, one clock each</small></div>
+        <div class="flap"><b>22:30</b><span>Night bus in Chile, arrives 05:30</span><small>8 h, not 7: the clocks go back at midnight</small></div>
+        <div class="flap"><b>23:10</b><span>Night train Vienna → Zurich, 09:40</span><small>9 h 30 min: the clocks go forward at 02:00</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="outputs" aria-labelledby="out-title">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#8a5a00">One trip, four outputs</p>
+      <h2 id="out-title" style="margin-top:12px">Paper in your bag. The same trip in your phone.</h2>
+      <p class="section-lede">Every picture on this page is real output from the engine. Open any of them.</p>
+      <div class="out-grid">
+        <article class="out">
+          <p class="tag">Printed booklet</p>
+          <a class="shot" href="examples/elqui-stargazing-booklet.html"><img src="shots/day-field.jpg" width="896" height="1270" loading="lazy" alt="A booklet day page in the field guide theme: an ochre day tab, condensed caps and four timed items"></a>
+          <h3>A5 booklet, one page a day</h3>
+          <p>Cover, overview, one page per day, packing, contacts. Padded to a multiple of four so it folds. A4 too.</p>
+        </article>
+        <article class="out">
+          <p class="tag">One-page summary</p>
+          <a class="shot wide" href="examples/vienna-zurich-summary.html"><img src="shots/summary-luxe.jpg" width="1270" height="1797" loading="lazy" alt="The whole four-day trip on one A4 sheet in the luxury theme, in three columns"></a>
+          <h3>The whole trip on one sheet</h3>
+          <p>For the fridge, the wallet, the person who stays at home. A4 or US Letter.</p>
+        </article>
+        <article class="out">
+          <p class="tag">Offline phone page</p>
+          <a class="shot phoneshot" href="examples/west-to-big-sky-phone.html?now=2026-07-12T17:30:00Z"><img src="shots/phone-roadtrip.jpg" width="780" height="1560" loading="lazy" alt="The phone page in the family road trip theme: day tabs and the item that is on now, highlighted in yellow"></a>
+          <h3>Day tabs, now and next</h3>
+          <p>One HTML file. Save it, and it works with no signal. The item on now glows. Packing boxes stay ticked.</p>
+        </article>
+        <article class="out">
+          <p class="tag">Calendar file</p>
+<pre class="ics" aria-label="A calendar event for the London to Tokyo flight"><b>BEGIN</b>:VEVENT
+<b>DTSTART</b>:20260326T105500Z
+<b>DTEND</b>:20260326T234000Z
+<b>SUMMARY</b>:Flight 214 to Tokyo
+<b>LOCATION</b>:London
+<b>DESCRIPTION</b>:Flight\nLondon → Tokyo
+ Haneda\nRef: K7P4QD
+<b>END</b>:VEVENT</pre>
+          <h3>.ics for any calendar</h3>
+          <p>Real instants, so your calendar shows each time in the right place. Add the whole trip in one tap.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="dark" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title" style="margin-top:12px">Say it. Pick a look. Print and go.</h2>
+      <blockquote class="ask" style="color:#fff">“We fly London to Tokyo on 26 March at 10:55, back on the 30th. Hotel Kasumi Garden, three nights.”</blockquote>
+      <ol class="steps">
+        <li><h3>Tell your agent</h3><p>Talk or paste your bookings. The agent asks only for what is missing, and never makes up a time, a price or an address.</p></li>
+        <li><h3>Check and choose</h3><p>It writes a small JSON file and validates it against real time zones. It shows your trip in three themes so you pick by eye.</p></li>
+        <li><h3>Print, save, share</h3><p>You get the booklet, the summary, the phone page and the calendar file. Every file is yours to keep.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="clocks" aria-labelledby="tz-title">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#8a5a00">The part that is easy to get wrong</p>
+      <h2 id="tz-title" style="margin-top:12px">Times that are right on the ground.</h2>
+      <p class="section-lede">Each time is a wall-clock time in a named place, such as Asia/Tokyo. The engine uses the real time zone database, so zones, daylight saving and the date line come out right.</p>
+      <div class="tz-grid" style="margin-top:44px">
+        <div class="tz" style="background:#fff;border-color:var(--line)"><p class="t" style="color:#8a5a00">+1 day</p><h3 style="color:var(--ink)">Overnight flights</h3><p style="color:var(--muted)">You leave on the 26th and land on the 27th. The page says so, and shows the real flight time.</p></div>
+        <div class="tz" style="background:#fff;border-color:var(--line)"><p class="t" style="color:#8a5a00">GMT+9</p><h3 style="color:var(--ink)">Both ends, labelled</h3><p style="color:var(--muted)">A time in a different zone from the day shows its city and offset. No mental arithmetic at the gate.</p></div>
+        <div class="tz" style="background:#fff;border-color:var(--line)"><p class="t" style="color:#8a5a00">02:30</p><h3 style="color:var(--ink)">Times that do not exist</h3><p style="color:var(--muted)">If the clocks skip a time, validation says so and asks you to check, instead of printing a wrong hour.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="dark" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="eyebrow">Five themes</p>
+      <h2 id="themes-title" style="margin-top:12px">Each with its own type and its own mood.</h2>
+      <p class="section-lede">Not a new colour on the same page. A new typeface pairing and a new layout.</p>
+      <div class="themes">
+        <figure>
+          <a class="img" href="examples/douro-weekend-booklet.html"><img src="shots/day-luggage.jpg" width="896" height="1270" loading="lazy" alt="Luggage tag theme: kraft paper, typewriter text and a red day stamp"></a>
+          <figcaption><b>luggage</b>Vintage luggage tag. Kraft paper, a red day stamp.</figcaption>
+        </figure>
+        <figure>
+          <a class="img" href="examples/tokyo-spring-booklet.html"><img src="shots/day-minimal.jpg" width="896" height="1270" loading="lazy" alt="Minimal theme: white page, a huge vermilion day numeral and hairlines"></a>
+          <figcaption><b>minimal</b>Modern and quiet. One vermilion accent.</figcaption>
+        </figure>
+        <figure>
+          <a class="img" href="examples/elqui-stargazing-booklet.html"><img src="shots/day-field.jpg" width="896" height="1270" loading="lazy" alt="Field guide theme: contour lines, condensed capitals and ochre labels"></a>
+          <figcaption><b>field</b>Adventure field guide. Contour lines, ochre labels.</figcaption>
+        </figure>
+        <figure>
+          <a class="img" href="examples/vienna-zurich-booklet.html"><img src="shots/day-luxe.jpg" width="896" height="1270" loading="lazy" alt="Luxury theme: black page, gold hairline frame, italic serif headings"></a>
+          <figcaption><b>luxe</b>Luxury. Black, ivory and gold.</figcaption>
+        </figure>
+        <figure>
+          <a class="img" href="examples/west-to-big-sky-booklet.html"><img src="shots/day-roadtrip.jpg" width="896" height="1270" loading="lazy" alt="Family road trip theme: sky blue page, white rounded cards with colour tabs"></a>
+          <figcaption><b>roadtrip</b>Family road trip. Round type, big clear cards.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#8a5a00">Install</p>
+      <h2 id="install-title" style="margin-top:12px">Add it to your agent.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/itinerary-md
+/plugin install itinerary-md@itinerary-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/itinerary-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/itinerary-md render trip.json --format all --out-dir trip</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="dark" aria-labelledby="ex-title">
+    <div class="wrap">
+      <p class="eyebrow">Examples</p>
+      <h2 id="ex-title" style="margin-top:12px">Six invented trips.</h2>
+      <p class="section-lede" style="color:#aebdd0">People, hotels and bookings are made up. Open the booklet, the summary, the phone page or the calendar.</p>
+      <ul class="ex-list" style="border-color:#22344b">
+        <li style="border-color:#22344b"><b>Fim de semana no Douro</b><span>Portuguese · luggage</span><span class="links"><a href="examples/douro-weekend-booklet.html">Booklet</a><a href="examples/douro-weekend-summary.html">Summary</a><a href="examples/douro-weekend-phone.html?now=2026-05-16T09:30:00Z">Phone</a><a href="examples/douro-weekend.ics">Calendar</a></span></li>
+        <li style="border-color:#22344b"><b>Tokyo in blossom</b><span>Overnight flight, two zones · minimal</span><span class="links"><a href="examples/tokyo-spring-booklet.html">Booklet</a><a href="examples/tokyo-spring-summary.html">Summary</a><a href="examples/tokyo-spring-phone.html?now=2026-03-28T02:30:00Z">Phone</a><a href="examples/tokyo-spring.ics">Calendar</a></span></li>
+        <li style="border-color:#22344b"><b>Elqui Valley under the stars</b><span>Clocks go back in Chile · field</span><span class="links"><a href="examples/elqui-stargazing-booklet.html">Booklet</a><a href="examples/elqui-stargazing-summary.html">Summary</a><a href="examples/elqui-stargazing-phone.html?now=2026-04-06T02:00:00Z">Phone</a><a href="examples/elqui-stargazing.ics">Calendar</a></span></li>
+        <li style="border-color:#22344b"><b>Four days, two cities</b><span>Night train over a clock change · luxe</span><span class="links"><a href="examples/vienna-zurich-booklet.html">Booklet</a><a href="examples/vienna-zurich-summary.html">Summary</a><a href="examples/vienna-zurich-phone.html?now=2026-03-28T19:00:00Z">Phone</a><a href="examples/vienna-zurich.ics">Calendar</a></span></li>
+        <li style="border-color:#22344b"><b>West to Big Sky</b><span>Family drive across zones · roadtrip</span><span class="links"><a href="examples/west-to-big-sky-booklet.html">Booklet</a><a href="examples/west-to-big-sky-summary.html">Summary</a><a href="examples/west-to-big-sky-phone.html?now=2026-07-12T17:30:00Z">Phone</a><a href="examples/west-to-big-sky.ics">Calendar</a></span></li>
+        <li style="border-color:#22344b"><b>عطلة نهاية الأسبوع في القاهرة</b><span>Arabic, right to left · minimal</span><span class="links"><a href="examples/cairo-weekend-booklet.html">Booklet</a><a href="examples/cairo-weekend-summary.html">Summary</a><a href="examples/cairo-weekend-phone.html">Phone</a><a href="examples/cairo-weekend.ics">Calendar</a></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark" style="color:#fff"><i aria-hidden="true"></i>itinerary-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/itinerary-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
